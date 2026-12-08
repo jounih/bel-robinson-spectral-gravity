@@ -1,0 +1,1390 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,array,graphicx,xcolor,titlesec,caption,enumitem}
+\usepackage{microtype}
+\usepackage[letterpaper,hmargin=0.58in,vmargin=0.52in,columnsep=0.21in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!70!black,citecolor=blue!70!black,urlcolor=blue!70!black]{hyperref}
+
+\hypersetup{
+  pdftitle={Spinning Kerr Black Holes, All-Multipole Tidal Love Duality Breaking, Ringdown Helicity Spectroscopy, and Zero-Pole Fractional Filters in Bel-Robinson Spectral Gravity},
+  pdfauthor={Jouni Helminen}
+}
+
+\renewcommand{\thesection}{\Roman{section}}
+\titleformat{\section}{\normalfont\normalsize\bfseries\centering}{\thesection.}{0.45em}{}
+\titlespacing*{\section}{0pt}{8pt plus 1.5pt minus 1pt}{3.5pt plus 0.8pt}
+\titleformat{\subsection}{\normalfont\small\bfseries}{\thesubsection.}{0.4em}{}
+\titlespacing*{\subsection}{0pt}{5.5pt plus 1.2pt minus 0.8pt}{2pt plus 0.5pt}
+\captionsetup{font=footnotesize,labelfont=bf,skip=3.5pt}
+\setlist{topsep=1.5pt,itemsep=0.5pt,parsep=0pt,leftmargin=1.35em}
+
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{3.8pt plus 1.0pt minus 0.8pt}%
+  \setlength{\belowdisplayskip}{3.8pt plus 1.0pt minus 0.8pt}%
+  \setlength{\abovedisplayshortskip}{2.0pt plus 0.8pt minus 0.8pt}%
+  \setlength{\belowdisplayshortskip}{2.0pt plus 0.8pt minus 0.8pt}%
+  \setlength{\textfloatsep}{5.8pt plus 1.2pt minus 1.2pt}%
+  \setlength{\dbltextfloatsep}{5.8pt plus 1.2pt minus 1.2pt}%
+  \setlength{\floatsep}{4.8pt plus 1.2pt minus 1.2pt}%
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\Riem}{\operatorname{Riem}}
+\newcommand{\Disc}{\operatorname{Disc}}
+\newcommand{\Phid}{\Phi_{0,1}^{\Delta}}
+
+\emergencystretch=1.8em
+\begin{document}
+\raggedbottom
+
+\twocolumn[{%
+\begin{@twocolumnfalse}
+\begin{center}
+  {\large\bfseries Spinning Kerr Black Holes, All-Multipole Tidal Love Duality Breaking,\\[1.5pt]
+   Ringdown Helicity Spectroscopy, and Zero-Pole Fractional Filters\\[1.5pt]
+   in Bel--Robinson Spectral Gravity\par}
+  \vspace{5.5pt}
+  {\normalsize Jouni Helminen\par}
+  \vspace{1.5pt}
+  {\small\itshape Independent Researcher \quad (\href{mailto:jouni@helminen.co}{\texttt{jouni@helminen.co}})\par}
+  \vspace{1.5pt}
+  {\footnotesize December 8, 2026\par}
+\end{center}
+\vspace{2pt}
+\noindent\rule{\linewidth}{0.6pt}\vspace{4pt}
+\begin{center}
+\begin{minipage}{0.95\textwidth}
+\small\noindent\textbf{Abstract.}\enspace
+We develop the geometric, black-hole, observational, and ultraviolet properties of the volume-free
+four-dimensional Hodge--de~Rham spectral gravity functional
+$\Phid(\tau) = \Tr f(\tau\Delta_1) - 4\Tr f(\tau\Delta_0)$ ($u := \tau\Delta$), whose Ricci-flat
+eight-derivative invariant is pinned to the Bel--Robinson density ($\alpha_1 = \alpha_2 = c_4$).
+First, an off-shell Atiyah--Hitchin--Singer intertwining identity equates $\Phid$ up to a topological
+index to the Pleba\'nski self-dual $2$-form supertrace $\Tr f(\tau\Delta_2^+) - 3\Tr f(\tau\Delta_0)$,
+preserving the degenerate Barvinsky--Vilkovisky form-factor lock $C_{\Ric} + 2C_R = 0$ while proving
+why no untwisted unitary spin-$\le 1$ one-loop multiplet reproduces it. On spinning Kerr black holes
+($a \neq 0$), specializing the general quartic-Weyl thermodynamics of Reall and Santos to
+$\alpha_2 = \alpha_1 = c_4 > 0$ cancels polar Weyl oscillations identically, reverses the signs of the
+slow-spin entropy, temperature, and linear-in-spin angular-velocity shifts relative to pure $(W^2)^2$,
+shifts extremality by $\Delta(J/M^2)_{\max} = +60 c_4/M^6 > 0$, and yields an exact extremal $T=0$
+entropy shift $\Delta S_{\mathrm{ext}}(J) = -\frac{15\pi(64+21\pi)}{2}c_4/J^2 \approx -3062.43\,c_4/J^2 < 0$
+matching Sen's $2\mathrm{D}$ near-horizon entropy function; on smeared shockwave backgrounds,
+$\alpha_1 = \alpha_2 > 0$ uniquely enforces positive Shapiro delay with zero graviton birefringence.
+Second, exact first-principles $4\mathrm{D}$ axial and $4$-field polar perturbation equations prove
+static Schwarzschild tidal Love numbers across all multipoles $\ell$: $k_2^{(E)}/k_2^{(B)} = +21$, a
+magnetic sign flip at $\ell = 3$ giving $k_3^{(E)}/k_3^{(B)} = -\frac{231}{53}$, universal logarithmic
+RG running onset at $\ell_{\mathrm{crit}} = 4$, and a closed-form all-$\ell$ proof via reversed
+${}_2F_1$ Pochhammer convolutions that $\beta_\ell^{(E)}/\beta_\ell^{(B)}|_{\mathrm{BR}} < -\frac{231}{109} < +1$
+for every $\ell \ge 4$; at $O(a/M)$ on spinning Kerr, same-$\ell$ parity is strictly protected while
+$\Delta\ell = \pm 1$ mixing switches on and is not cancelled at $\alpha_1 = \alpha_2$. Third, we benchmark a rank-$2$ helicity-Krylov ringdown analysis across $84{,}400$ colored-noise
+simulations under a leading-order non-spinning-slope Kerr proxy ($164$ test cells $\times 500$ draws
+plus $8$ disjoint GR calibration batches $\times 300$ draws), establishing the $\ell = 3$ bandwidth
+threshold ($f_{\mathrm{hi}} \ge 1.50\text{--}1.85\,f_{220}$) separating Bel--Robinson from generic
+$W^4$ and auditing public GWOSC strain for \texttt{GW150914}, \texttt{GW170814}, \texttt{GW190521},
+and O4b \texttt{GW250114} (IMR network $\mathrm{SNR} = 78.6$): all four events are consistent with general
+relativity, while \texttt{GW250114} ($\kappa_{\mathrm{pol}} = 10.85$, $99.16\%$ rank-$1$ energy)
+directly illustrates the two-detector polarization-rank wall. Fourth, fractional-power filters
+$f_\alpha(u) = (1+u^2)^{-\alpha}$ undergo an exact pole-exit transition at
+$\alpha_c = 0.7013823\dots$ with timelike propagator range $\mathcal{P}_{0.60}(-s) \in [0.9302, 2)$
+for all $s \ge 0$, while the two-term matter-safe ($F_2 < \infty$) family
+$f_{\alpha,\lambda}(u) = (1+u^2)^{-\alpha} - \lambda^\alpha(1+\lambda u^2)^{-\alpha}$ admits a
+complete $50$-digit zero-pole phase boundary $\lambda_c(\alpha)$ bounded above by the universal
+$\alpha \to \frac{1}{2}^+$ elliptic ceiling $\lambda_c(\frac{1}{2}^+) = 0.0249102\dots$ (requiring
+$M_{\mathrm{cut},2}/M_{\mathrm{cut},1} > 6.336$, confirmed by a $27{,}507$-filter multi-term search
+finding $0$ solutions at $\lambda \ge 0.10$ and a three-term filter reaching $c_{\mathrm{UV}} = 0.01156$),
+alongside odd-zeta creative telescoping on $S^4(H)$ and $S^2\times S^2$, consistent sub-ceiling core
+curvature ($\Lambda_{\mathrm{core}} < \Lambda_{\max}$) for spectrally dressed sources in the linearized
+Barvinsky--Vilkovisky regular black-hole model across the zero-pole phase ($M_{\min} \in [1.373, 1.428]\sqrt{\tau}/G_N$), and the $L$-loop power-counting wall
+$\delta_L(\alpha) = 4 + 4\alpha(L-1)$.
+\end{minipage}
+\end{center}
+\vspace{2pt}\noindent\rule{\textwidth}{0.6pt}\vspace{5pt}
+\end{@twocolumnfalse}
+}]
+
+% ============================================================================
+\section{Introduction}\label{sec:intro}
+% ============================================================================
+
+Spectral functionals of geometric Laplace-type operators~\cite{ChamseddineConnes1997,Vassilevich2003}
+generate covariant gravitational effective actions directly from spectral invariants without
+introducing ad-hoc tensor couplings. In a companion study~\cite{Helminen2026Hodge}, it was shown that
+the unique (modulo topological invariants) volume-free $4\mathrm{D}$ Hodge--de~Rham supertrace
+\begin{equation}\label{eq:phid-def}
+  \Phid(\tau) := \Tr f(\tau\Delta_1) - 4\Tr f(\tau\Delta_0)
+\end{equation}
+---evaluated on the dimensionless spectral argument $u := \tau\Delta$ (with $M_3 := f'(0)$,
+$M_4 := f''(0)$, and spectral moments $F_k := \int_0^\infty u^{k-1} f(u)\,du$; understood as a difference
+of individually trace-class operators when $F_2(|f|) < \infty$, e.g.\ $f(u) = O(u^{-2-\epsilon})$ for
+$\epsilon > 0$, and on general closed $4$-manifolds for $F_2 = \infty, F_1(|f|) < \infty$ via
+heat-kernel/Laplace regularization $\int_0^\infty \tilde{f}(t)[\Tr e^{-t\tau\Delta_1} - 4\Tr e^{-t\tau\Delta_0}]\,dt$,
+which converges absolutely for all $\alpha > \frac{1}{2}$ because $a_0 \equiv 0$ cancels the $t^{-2}$
+singularity and agrees with quantum-number-paired sums on symmetric spaces such as $S^4$ and
+$S^2\times S^2$)---simultaneously
+satisfies three strong structural constraints: (i)~canceling the $a_0$ volume term locks the $O(h^2)$
+nonlocal Barvinsky--Vilkovisky curvature form factors~\cite{BarvinskyVilkovisky1990,CodelloZanusso2013}
+into the degenerate Einstein-tensor class $C_{\Ric}(\xi) + 2 C_R(\xi) = 0$ ($\xi := \tau p^2$),
+preserving $\gamma_{\mathrm{PPN}}(k) = 1$ at all momenta; (ii)~the integrated six-derivative
+Ricci-flat invariant $a_3^{\mathrm{int}}$ vanishes identically in $D = 4, 5$; and (iii)~hyperk\"ahler
+intertwining pins the Ricci-flat eight-derivative coefficient $a_4^{\mathrm{int}}$ uniquely to the
+helicity-conserving Bel--Robinson density~\cite{Bel1959,Senovilla2000} $+\frac{1}{1008}\int |W_+^E|^2 |W_-^E|^2$, yielding Lorentzian
+quartic Weyl couplings
+\begin{equation}\label{eq:w4-action}
+  \mathcal{L}_{W^4} = \frac{M_{\mathrm{Pl}}^2}{2}\Bigl[\alpha_1 (W_L^2)^2 + \alpha_2 (W_L\widetilde{W}_L)^2\Bigr],
+  \quad
+  \alpha_1 = \alpha_2 = c_4(f),
+\end{equation}
+with $c_4(f) = -\frac{M_4\,\tau^3}{4032\,F_1(f)}$ positive for smooth even nonincreasing filters
+($M_3 = 0$, $M_4 < 0$, e.g.\ $f(u) = e^{-u^2} = e^{-\tau^2\Delta^2}$ or $(1+u^2)^{-\alpha}$) and
+negative for completely monotone exponential kernels ($f(u) = e^{-u} = e^{-\tau\Delta}$, where
+$M_3 = -1$ and $M_4 = +1 > 0$).
+
+Four concrete mathematical-physics questions remained open after~\cite{Helminen2026Hodge}, and
+resolving them---together with every structural obstruction---is the subject of this paper:
+\begin{enumerate}
+  \item \emph{Geometric origin, spinning Kerr black holes, and eikonal causality (Section~\ref{sec:plebanski-kerr}).}
+    Does $\Phid$ admit a natural self-dual $2$-form formulation in the sense of
+    Pleba\'nski~\cite{Plebanski1977}, and can it arise from a unitary untwisted one-loop matter multiplet?
+    On spinning Kerr black holes ($a \neq 0$), where the parity-even pseudo-invariant
+    $(W_L\widetilde{W}_L)^2$ switches on~\cite{ReallSantos2019,CanoRuiperez2019}, how does
+    $\alpha_2 = \alpha_1$ specialize thermodynamics, extremality~\cite{CheungLiuRemmen2018,GoonPenco2020},
+    and the $T=0$ near-horizon entropy~\cite{Sen2005,Astefanesei2006}, and what are the exact EFT
+    validity conditions for Camanho--Edelstein--Maldacena--Zhiboedov (CEMZ) shockwave
+    causality~\cite{Camanho2016}?
+  \item \emph{All-$\ell$ static tidal Love numbers and slow-spin Kerr parity (Section~\ref{sec:love}).}
+    In vacuum GR, conservative static black-hole tidal Love numbers vanish identically at every
+    $\ell \ge 2$~\cite{BinningtonPoisson2009,DamourNagar2009,KolSmolkin2012,Charalambous2021,Hui2022Ladder,IvanovZhou2023},
+    whereas higher-derivative EFTs induce nonzero Love numbers~\cite{Cardoso2018,DeLuca2023}. Does the
+    classical electric--magnetic duality of the Bel--Robinson operator restore $k_\ell^{(E)}/k_\ell^{(B)} \to +1$
+    at large multipole degree $\ell$, or does static duality remain permanently broken for all $\ell$, and
+    how does Kerr spin $O(a/M)$ couple static polar and axial sectors?
+  \item \emph{Observational ringdown spectroscopy and real LVK/GWOSC data (Section~\ref{sec:gw}).}
+    What bandwidth and signal-to-noise ratio (SNR) separate Bel--Robinson $W^4$ from generic $W^4$
+    and parity-odd chiral gravity on spinning Kerr ringdowns in realistic colored noise
+    (\texttt{aLIGO}, \texttt{ET-D}~\cite{Hild2011}, \texttt{LISA}~\cite{Robson2019}), what do public
+    GWOSC observations---including the record-SNR O4b merger
+    \texttt{GW250114}~\cite{LVK2025GW250114,LVK2026GW250114Spec,GWOSCO4b2025}---actually constrain, and
+    how do these signatures compare with parity-violating area-metric Pleba\'nski
+    gravity~\cite{Dittrich2026GW,Dittrich2026Plebanski} and $R^4$ positivity
+    islands~\cite{Chiang2022,CaronHuot2023}?
+  \item \emph{Zero-pole fractional spectral filters and UV walls (Sections~\ref{sec:fractional}--\ref{sec:uv-wall}).}
+    Gaussian filters retain infinitely many complex Lee--Wick poles and hit the
+    Kurkov--Lizzi--Vassilevich (KLV) ultralocal UV propagator plateau~\cite{KurkovLizziVassilevich2014},
+    in contrast to entire-function nonlocal gravity~\cite{Krasnikov1987,Kuzmin1989,Tomboulis1997,Biswas2012,Modesto2012}.
+    What is the complete two-parameter zero-pole phase diagram $\lambda_c(\alpha)$ for fractional-power
+    filters $f_\alpha(u) = (1+u^2)^{-\alpha}$ and their matter-safe ($F_2 < \infty$) subtracted extensions
+    $f_{\alpha,\lambda}$, what universal naturalness wall and curved-space odd-zeta telescoping govern them,
+    and what loop power-counting and infrared cosmological obstructions persist?
+\end{enumerate}
+
+Throughout, we work in natural units $\hbar = c = 1$, signature $(-,+,+,+)$ in Lorentzian
+computations, and treat $\Phid(\tau)$ strictly as a classical nonlocal spectral effective functional.
+All numerical evaluations, symbolic reductions, exact $4\mathrm{D}$ perturbation tables, and vector
+figures are reproduced by the standalone Python suite \texttt{verify\_paper.py} (with optional live
+four-event GWOSC HDF5 verification when strain files are supplied), while the standalone zero-Mathlib
+Lean~4.36.0 companion \texttt{BelRobinsonSpectralGravity.lean} independently machine-checks $18$
+supporting discrete algebraic, polynomial, hypergeometric-convolution, rational-exponent, and
+cubic-saddle identities over $\Z$, $\mathbb{N}$, and $\Z[i]$ (distinct from the continuum integrals,
+transcendental roots, and observational data analyses checked in Python; see Section~\ref{sec:uv-wall}).
+
+% ============================================================================
+\section{Off-Shell \texorpdfstring{Pleba\'nski}{Plebanski} Unification, Spinning Kerr Thermodynamics, and Eikonal Causality}\label{sec:plebanski-kerr}
+% ============================================================================
+
+\subsection{Off-Shell \texorpdfstring{Pleba\'nski}{Plebanski} Self-Dual \texorpdfstring{$2$}{2}-Form Supertrace}
+
+On any closed oriented Riemannian $4$-manifold $(M^4, g)$ without assuming Ricci-flatness or
+self-duality, let $P_\pm = \frac{1}{2}(1 \pm \star)$ project $\Lambda^2 \to \Lambda^2_\pm$ and
+consider the first-order elliptic Atiyah--Hitchin--Singer
+operators~\cite{AtiyahHitchinSinger1978}
+\begin{equation}\label{eq:ahs-pm}
+  D_\pm := (d^*,\; \sqrt{2}\,P_\pm d) : \Omega^1(M) \longrightarrow \Omega^0(M) \oplus \Omega^2_\pm(M).
+\end{equation}
+Since $d^*\star d = -\star d^2 = 0$ on $\Omega^1$ and $2P_\pm d d^* = (1\pm\star)dd^* = dd^* + d^*d$
+on $\Omega^2_\pm$, we have the exact pointwise off-shell factorizations
+$D_\pm^* D_\pm = \Delta_1$ and $D_\pm D_\pm^* = \Delta_0 \oplus \Delta_2^\pm$.
+
+\begin{theorem}[Off-Shell Pleba\'nski Unification and One-Loop Spin-$\le 1$ Boundary]\label{thm:plebanski}
+On every closed oriented Riemannian $4$-manifold $(M^4, g)$ and for every spectral filter $f$ rendering
+$f(\tau\Delta_p)$ trace-class (i.e.\ $F_2(|f|) < \infty$, e.g.\ $f(u) = O(u^{-2-\epsilon})$ for $\epsilon > 0$;
+for $F_2 = \infty, F_1(|f|) < \infty$, each side is defined via heat-kernel/Laplace regularization
+$\int_0^\infty \tilde{f}(t)[\Tr e^{-t\tau\Delta_1} - 4\Tr e^{-t\tau\Delta_0}]\,dt$ while their
+McKean--Singer difference $\Tr f(\tau\Delta_0) - \Tr f(\tau\Delta_1) + \Tr f(\tau\Delta_2^+)$ cancels
+mode-by-mode identically for any $f$ by the $D_\pm$ eigenspace bijection):
+\begin{enumerate}
+  \item \emph{(Exact off-shell supertrace equivalence.)} Nonzero eigenspaces satisfy
+    $\Delta_1|_{\neq 0} \cong \Delta_0|_{\neq 0} \oplus \Delta_2^+|_{\neq 0}$ and
+    $\Delta_2^+|_{\neq 0} \cong \Delta_2^-|_{\neq 0}$, giving the exact off-shell identity
+    \begin{equation}\label{eq:pleb-id}
+      \begin{aligned}
+        \Tr f(\tau\Delta_2^+) - 3\Tr f(\tau\Delta_0)
+        &= \bigl[\Tr f(\tau\Delta_1) - 4\Tr f(\tau\Delta_0)\bigr] \\
+        &\quad + \frac{1}{2}\bigl(\chi + \tau_{\mathrm{sig}}\bigr)f(0),
+      \end{aligned}
+    \end{equation}
+    where $\chi = 2b_0 - 2b_1 + b_2^+ + b_2^-$ and $\tau_{\mathrm{sig}} = b_2^+ - b_2^-$.
+  \item \emph{(Weitzenb\"ock structure and BV lock.)} In the oriented splitting
+    $\Lambda^2 = \Lambda^2_+ \oplus \Lambda^2_-$, the $6\times 6$ Weitzenb\"ock operator block-diagonalizes
+    identically ($E_{+-} \equiv 0$) with $E_\pm = 2W_\pm - \frac{R}{3}I_3$,
+    $\tr(E_+^2) = \frac{1}{2}(W^2 + W_E\widetilde{W}_E) + \frac{1}{3}R^2$, and
+    $\tr(\Omega_+^2) = -|\Riem|^2 - W_E\widetilde{W}_E$. Consequently,
+    $a_0(\Delta_2^+ - 3\Delta_0) = 0$, $6a_1 = -6R$, and
+    $(c_W, c_E, c_{R^2}, c_P) = (30, +30, -10, +60)$ (versus $(30, -60, -10, 0)$ for
+    $\Delta_1 - 4\Delta_0$, recovering the exact index shift
+    $\frac{90}{16\pi^2\cdot 360}\int E_4 + \frac{60}{16\pi^2\cdot 360}\int W_E\widetilde{W}_E = \frac{1}{2}(\chi+\tau_{\mathrm{sig}})$).
+    On Ricci-flat backgrounds, $360\,a_2(\Delta_2^+ - 3\Delta_0)|_{\Ric=0} = 120\,|W_+^E|^2$, and at
+    $O(h^2)$ on flat space the nonlocal form factors obey $C_{\Ric}(\xi) + 2C_R(\xi) \equiv 0$.
+  \item \emph{(Untwisted unitary spin-$\le 1$ QFT boundary.)} No untwisted unitary spin-$\le 1$ matter
+    multiplet with standard two-derivative minimal kinetic operators (plus arbitrary $\xi_s R\phi^2$
+    scalar coupling) reproduces the PPN degeneracy $3c_{R^2} + c_W = 0$: in the one-loop effective action,
+    every unitary minimal (plus $\xi_s R\phi^2$) spin-$0, \frac{1}{2}, 1$ field contributes
+    $c_W^{\mathrm{eff}} > 0$ and $c_{R^2}^{\mathrm{eff}} \ge 0$, so untwisted
+    $\mathcal{N}=1$ chiral ($+45$ at $\xi_s = 0$; $\ge 15$ generally), $\mathcal{N}=1$ vector ($+45$),
+    and $\mathcal{N}=2$ vector ($+90$ at $\xi_s = 0$; $\ge 60$ generally) multiplets all satisfy
+    $3c_{R^2} + c_W > 0$ strictly (supergravity multiplets with spin-$\frac{3}{2}$ gravitinos lie
+    outside this spin-$\le 1$ class), whereas Donaldson--Witten twisted $\mathcal{N}=2$~\cite{Witten1988TQFT}
+    ($\Delta_1 - \Delta_0 - \Delta_2^+$) collapses to a pure topological invariant ($a_1 = c_W = c_{R^2} = 0$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Zero-mode counting gives $(b_2^+ - 3b_0) - (b_1 - 4b_0) = b_0 + b_2^+ - b_1 = \frac{1}{2}(\chi + \tau_{\mathrm{sig}})$,
+establishing~\eqref{eq:pleb-id} (directly confirmed eigenvalue by eigenvalue on $S^4(1)$ via
+Ikeda--Taniguchi spectra~\cite{IkedaTaniguchi1978} and across all $624$ nonzero blocks of non-self-dual
+$S^2\times S^2$). Direct $6\times 6 \to 3\times 3$ projection of the $2$-form Weitzenb\"ock endomorphism
+for an arbitrary $4\mathrm{D}$ algebraic curvature tensor $(R, B, W_+, W_-)$ proves
+$E_\pm = 2W_\pm - \frac{R}{3}I_3$ and $\tr(\Omega_\pm^2) = -|\Riem|^2 \mp W_E\widetilde{W}_E$, from which
+for $\Delta_2^\pm - 3\Delta_0$ Gilkey's $a_2$ formula~\cite{Vassilevich2003} yields
+$(c_W, c_E, c_{R^2}, c_P) = (30, 30, -10, \pm 60)$. At $O(h^2)$ on flat space, both $E_4$ and
+$W_E\widetilde{W}_E$ are total divergences mode-by-mode in Fourier space (hence commuting with any
+scalar nonlocal form factor $F(-\Box)$, matching Part~(1) where $\frac{1}{2}(\chi+\tau_{\mathrm{sig}})f(0)$
+is metric-independent), so $W^2 \doteq 2|\Ric|^2 - \frac{2}{3}R^2$ cancels the $\frac{1}{3}R^2$ term in
+$\tr(E_+^2) \doteq |\Ric|^2$ and gives $\tr(\Omega_+^2) \doteq R^2 - 4|\Ric|^2$, matching
+$\Delta_1 - 4\Delta_0$ identically in the Barvinsky--Vilkovisky
+expansion~\cite{BarvinskyVilkovisky1990,CodelloZanusso2013}. Finally, combining the heat-kernel coefficients $(a_0, 6a_1/R, c_W, c_{R^2})$ for a minimal real scalar
+$(1, 1, 3, 5)$ (general $c_{R^2}(\xi_s) = 180(\xi_s - \frac{1}{6})^2 \ge 0$), Maxwell $(2, -4, 36, 0)$,
+and the squared chiral Weyl operator $\Delta_F = \not{D}_+^\dagger\not{D}_+$ (one half of the Dirac
+trace) $(2, -1, -9, 0)$---which enters the one-loop effective action
+$\Gamma^{(1)} = \frac{1}{2}\Tr\ln\Delta_B - \frac{1}{2}\Tr\ln\Delta_F$ with the fermionic Grassmann sign
+$(-1)^F = -1$ as $(-2, +1, +9, 0)$, giving $c_W^{\mathrm{eff}} = +9 > 0$---establishes Part~(3).
+\end{proof}
+
+\begin{remark}[Non-compact Taub--Bolt $a_4$ cross-check]
+On Page's smooth non-compact non-self-dual Taub--Bolt instanton~\cite{Page1978}, direct $O(y^8)$
+geodesic Riemann-normal-coordinate DeWitt recursion on the $3\times 3$ bundles $\Delta_2^\pm$ shows
+opposite-sign pointwise $a_4$ densities at $r_0 = 3N$ ($-1.14\times 10^{-5}$ for $\Delta_2^+ - 3\Delta_0$
+vs.\ $+8.64\times 10^{-5}$ for $\Delta_2^- - 3\Delta_0$) that integrate over $[2N,\infty)$ to the same
+Bel--Robinson value $+\frac{1}{1008}\int |W_+^E|^2|W_-^E|^2$ within $5.8\times 10^{-7}$.
+\end{remark}
+
+Thus $\Phid$ is interpreted not as a unitary untwisted one-loop spin-$\le 1$ matter determinant, but as the
+classical spectral action of Pleba\'nski's self-dual $2$-form triplet $\Sigma^a \in \Omega^2_+$ minus
+three flat reference scalars.
+
+\subsection{Spinning Kerr Thermodynamics and Sen--NHEK Match}
+
+On a static Schwarzschild black hole, $W_L\widetilde{W}_L \equiv 0$, so $\alpha_2$ drops out of the
+background action. On a spinning Kerr black hole of mass $M$ and spin $a = \chi M$, the Newman--Penrose
+Weyl scalar $\Psi_2 = -M/(r - i a\cos\theta)^3$ yields $W_L^2 = 48\operatorname{Re}(\Psi_2^2)$ and
+$W_L\widetilde{W}_L = -48\operatorname{Im}(\Psi_2^2)$, turning on the quartic density
+\begin{equation}\label{eq:kerr-weyl-split}
+  \begin{aligned}
+    \alpha_1 (W_L^2)^2 &+ \alpha_2 (W_L\widetilde{W}_L)^2
+    = \frac{1152 M^4}{(r^2 + a^2\cos^2\theta)^6} \\
+    &\times\Bigl[(\alpha_1 + \alpha_2) + (\alpha_1 - \alpha_2)\cos\!\Bigl(12\arctan\frac{a\cos\theta}{r}\Bigr)\Bigr].
+  \end{aligned}
+\end{equation}
+Uniquely at the Bel--Robinson point $\alpha_1 = \alpha_2 = c_4$, the polar oscillation cancels
+identically, collapsing $\mathcal{L}_{W^4}$ to the strictly positive, phase-free profile
+$2304 c_4 M^4/(r^2 + a^2\cos^2\theta)^6$, whereas pure $(W_L^2)^2$ ($\alpha_2 = 0$) develops interior
+zero cones on the horizon at $a/r_+ = 0.90$ ($u = \cos\theta = \pm(2-\sqrt{3})/0.90 \approx \pm 0.298$;
+Fig.~\ref{fig:kerr-love}(b)).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig1_kerr_and_love_duality.pdf}
+  \caption{\textbf{Spinning Kerr Bel--Robinson thermodynamics and all-$\ell$ static tidal Love duality breaking.}
+  \textbf{(a)}~Exact spinning Kerr horizon angular-velocity shift $\Delta\Omega_H M^7/c_4$ versus dimensionless spin $\chi = a/M$: turning on $\alpha_2 = \alpha_1 = c_4$ reverses the leading linear-in-spin shift from $+\frac{35}{176}\chi$ (pure $(W^2)^2$, horizon spin-up) to $-\frac{73}{176}\chi$ (Bel--Robinson, horizon spin-down).
+  \textbf{(b)}~Normalized quartic Weyl Lagrangian on the spinning Kerr horizon ($a/r_+ = 0.90$): polar oscillations cancel uniquely at $\alpha_1 = \alpha_2$, eliminating the interior zero cones at $u = \pm(2-\sqrt{3})/0.90 \approx \pm 0.298$ of pure $(W^2)^2$.
+  \textbf{(c)}~Exact static Schwarzschild electric-to-magnetic ratio $E/B$ across multipoles $\ell$ ($\ell = 2, 3$: finite Love numbers $k_\ell$; $\ell \ge 4$: logarithmic RG beta functions $\beta_\ell$). From $+21$ at $\ell = 2$, Bel--Robinson flips sign at $\ell = 3$ ($-\frac{231}{53}$) and converges monotonically from below to $-\frac{231}{109} \approx -2.119$, never restoring $+1$ duality (which holds asymptotically only along the non-Bel--Robinson ray $\alpha_2/\alpha_1 = 103/18$).}
+  \label{fig:kerr-love}
+\end{figure*}
+
+Setting $x := a/r_+ \in [0, 1]$ (with $\chi = \frac{2x}{1+x^2}$, $M = \frac{r_+(1+x^2)}{2}$,
+$T_H = \frac{1-x^2}{4\pi r_+(1+x^2)}$, $\Omega_H = \frac{x}{r_+(1+x^2)}$, and $G = 1$), the general
+$(\alpha_1, \alpha_2)$ quartic-Weyl Kerr Gibbs free energy, slow-spin shifts, extremality shift, and
+$T = 0$ extremal entropy were first derived by Reall and Santos~\cite{ReallSantos2019} (and
+independently checked on the perturbed geometry by Cano and Ruip\'erez~\cite{CanoRuiperez2019}). Theorem~\ref{thm:kerr}
+recasts their general $(\alpha_1, \alpha_2)$ results into an explicit palindromic $(\alpha_1+\alpha_2, \alpha_1-\alpha_2)$
+decomposition and isolates the distinctive physical consequences of the Bel--Robinson specialization
+$\alpha_1 = \alpha_2 = c_4$.
+
+\begin{theorem}[Spinning Kerr Bel--Robinson Thermodynamics and Extremal Entropy]\label{thm:kerr}
+For the $W^4$ action~\eqref{eq:w4-action} on spinning Kerr black holes across all $x = a/r_+ \in [0, 1]$,
+reproducing~\cite{ReallSantos2019,CanoRuiperez2019} for general $(\alpha_1, \alpha_2)$:
+\begin{enumerate}
+  \item \emph{(Palindromic Gibbs free energy and thermodynamic laws.)}
+    \begin{equation}\label{eq:kerr-gibbs}
+      \begin{aligned}
+        \Delta W(r_+, x) = -\frac{9(1+x^2)^4}{r_+^5}\Bigl[&(\alpha_1 + \alpha_2)J_{\mathrm{BR}}(x) \\
+        &+ (\alpha_1 - \alpha_2)J_{\mathrm{osc}}(x)\Bigr],
+      \end{aligned}
+    \end{equation}
+    where
+    \begin{equation}\label{eq:Jbr-Josc}
+      \begin{aligned}
+        J_{\mathrm{BR}}(x) &= \frac{105(x^8-1)(1+x^2)^4\arctan x + x\,P_{14}(x)}{1536\,x^9(1+x^2)^4}, \\
+        J_{\mathrm{osc}}(x) &= \frac{2(x^4 - 10x^2 + 5)(5x^4 - 10x^2 + 1)}{45(1+x^2)^9},
+      \end{aligned}
+    \end{equation}
+    with palindromic polynomial $P_{14}(x) = 105(x^{14}+1) + 385(x^{12}+x^2) + 511(x^{10}+x^4) +
+    279(x^8+x^6)$. Both the $W^4$ Smarr relation $M = 2T_H S + 2\Omega_H J + 6\Delta W$ and the
+    microcanonical First Law ($\Delta S_{M,J} = -\Delta W/T_H$) hold identically.
+  \item \emph{(Three simultaneous Bel--Robinson slow-spin sign flips.)} Expanding in $\chi = a/M \ll 1$,
+    \begin{equation}\label{eq:kerr-slowspin}
+      \begin{aligned}
+        \Delta S_{M,J} &= \frac{\pi}{M^4}\Bigl[\alpha_1 + \frac{108\alpha_2 - 13\alpha_1}{44}\chi^2 \\
+        &\qquad\quad + \frac{3(5233\alpha_1 + 7092\alpha_2)}{11440}\chi^4 + O(\chi^6)\Bigr], \\
+        \Delta T_{M,J} &= \frac{1}{16\pi M^7}\Bigl[\alpha_1 + \frac{6(9\alpha_2 - 2\alpha_1)}{11}\chi^2 + O(\chi^4)\Bigr], \\
+        \Delta\Omega_{M,J} &= \frac{35\alpha_1 - 108\alpha_2}{176\,M^7}\,\chi + O(\chi^3).
+      \end{aligned}
+    \end{equation}
+    Relative to pure $(W_L^2)^2$ ($\alpha_2 = 0$), setting $\alpha_2 = \alpha_1 = c_4 > 0$ flips the
+    sign of all three leading spin terms: $\Delta S|_{\chi^2} = (-\frac{13}{44} \to +\frac{95}{44})\frac{\pi c_4}{M^4}$,
+    $\Delta T_H|_{\chi^2} = (-\frac{12}{11} \to +\frac{42}{11})\frac{c_4}{16\pi M^7} = (-\frac{3}{44} \to +\frac{21}{88})\frac{c_4}{\pi M^7}$,
+    and linear-in-spin $\Delta\Omega_H|_{\chi^1} = (+\frac{35}{176} \to -\frac{73}{176})\frac{c_4}{M^7}$
+    (Fig.~\ref{fig:kerr-love}(a)).
+  \item \emph{(Extremality shift and $T=0$ Sen--NHEK entropy contrast.)} At $x = 1$, the factor
+    $(x^8 - 1)$ annihilates $\arctan(1)$, leaving $J_{\mathrm{BR}}(1) = \frac{5}{48}$,
+    $J_{\mathrm{osc}}(1) = \frac{1}{720}$, and the exact rational extremality shift
+    \begin{equation}\label{eq:kerr-ext-shift}
+      \left(\frac{J}{M^2}\right)_{\max} = 1 + \frac{152\alpha_1 + 148\alpha_2}{5\,M^6}
+      \xrightarrow{\;\alpha_1=\alpha_2=c_4\;} 1 + \frac{60\,c_4}{M^6},
+    \end{equation}
+    satisfying the spinning Weak Gravity Conjecture~\cite{CheungLiuRemmen2018} for $c_4 > 0$.
+    By the universal extremality--entropy relation of Goon and Penco~\cite{GoonPenco2020}, the positive
+    sub-extremal shift $\Delta S_{M,J} > 0$ at fixed $(M, J)$ (Table~\ref{tab:kerr}) is fully consistent
+    with a strictly negative $T = 0$ extremal entropy shift at fixed $J$ (where $M_{\mathrm{ext}}(J)$ decreases):
+    \begin{equation}\label{eq:kerr-sen-nhek}
+      \begin{aligned}
+        \Delta S_{\mathrm{ext}}\big|_{T=0,J} &= -\frac{\pi}{20\,J^2}\Bigl[(4864 + 1575\pi)\alpha_1 \\
+          &\qquad\qquad\;\; + (4736 + 1575\pi)\alpha_2\Bigr] \\
+        &\xrightarrow{\;\alpha_1=\alpha_2=c_4\;} -\frac{15\pi(64 + 21\pi)}{2}\,\frac{c_4}{J^2} \\
+        &\approx -3062.43\,\frac{c_4}{J^2} < 0,
+      \end{aligned}
+    \end{equation}
+    matching the rotating near-horizon extremal Kerr (NHEK) entropy function of Sen and
+    Astefanesei~\emph{et al.}~\cite{Sen2005,Astefanesei2006} identically on both $\pi$ and $\pi^2$ terms.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Direct $4\mathrm{D}$ Boyer--Lindquist curvature evaluation confirms $W_L^2 = 48\operatorname{Re}(\Psi_2^2)$
+and $W_L\widetilde{W}_L = -48\operatorname{Im}(\Psi_2^2)$. Integrating~\eqref{eq:kerr-weyl-split} over the
+exterior domain $r \in [r_+, \infty)$, $u = \cos\theta \in [-1, 1]$ reduces to the two dimensionless
+integrals $J_{\mathrm{BR}}(x) = \frac{1}{4x^9}\int_0^x \frac{x^8 - t^8}{(1+t^2)^5}dt$ and
+$J_{\mathrm{osc}}(x) = \operatorname{Re}\int_1^\infty d\rho\int_{-1}^1 du\,\frac{\rho + ixu}{(\rho - ixu)^{11}}$,
+which evaluate in closed form to~\eqref{eq:Jbr-Josc} (cross-checked by $22$-digit $2\mathrm{D}$ quadrature
+to $< 10^{-18}$). Inverting the $(T_0, \Omega_0)$ Jacobian verifies the $W^4$ Smarr identity, the
+microcanonical First Law, and the slow-spin series~\eqref{eq:kerr-slowspin} via $x(\chi) = \chi/(1+\sqrt{1-\chi^2})$.
+Notice that $J_{\mathrm{osc}}(x)$ changes sign twice on $(0, 1)$ at $x = \tan(\pi/10) \approx 0.325$ and
+$x = \tan(2\pi/10) \approx 0.727$, creating a negative lobe where pure $(W_L\widetilde{W}_L)^2$ exceeds
+pure $(W_L^2)^2$ (e.g.\ at $\chi = 0.80$, Table~\ref{tab:kerr}). At $x \to 1$, $\Delta(J/M^2)_{\max} = -2\Delta W_{\mathrm{ext}}/M$
+gives~\eqref{eq:kerr-ext-shift}, while $\lim_{x\to 1}(-\partial_T\Delta W|_\Omega + 2\pi\partial_\Omega\Delta W|_T)$
+matches the rotating NHEK integral $-2\pi\frac{288}{M^4}[(\alpha_1+\alpha_2)(\frac{5}{12}+\frac{35\pi}{256})
++ (\alpha_1-\alpha_2)\frac{1}{180}]$ identically~\cite{ReallSantos2019,Astefanesei2006}.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Spinning Kerr $W^4$ thermodynamic shifts ($M = 1$, $c_4 = 1$) comparing Bel--Robinson
+($\alpha_1 = \alpha_2$) with pure $(W^2)^2$ ($\alpha_2 = 0$) and pure $(W\widetilde{W})^2$ ($\alpha_1 = 0$).}
+\label{tab:kerr}
+\scriptsize
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+$\chi$ & $\Delta S_{\mathrm{BR}}$ & $\Delta S_{(W^2)^2}$ & $\Delta S_{(W\widetilde{W})^2}$ & $\Delta T_{\mathrm{BR}}$ & $\Delta\Omega_{\mathrm{BR}}$ & $\Delta\Omega_{(W^2)^2}$ \\
+\midrule
+$0.00$ & $+3.142$ & $+3.142$ & $0.000$ & $+0.0199$ & $0.0000$ & $0.0000$ \\
+$0.20$ & $+3.430$ & $+3.112$ & $+0.318$ & $+0.0232$ & $\mathbf{-0.0910}$ & $\mathbf{+0.0332}$ \\
+$0.50$ & $+5.760$ & $+3.327$ & $+2.433$ & $+0.0530$ & $-0.3907$ & $-0.0379$ \\
+$0.80$ & $+23.53$ & $+10.49$ & $\mathbf{+13.04}$ & $+0.3492$ & $-2.632$ & $-1.260$ \\
+$0.95$ & $+177.7$ & $+88.78$ & $+88.91$ & $+3.391$ & $-22.35$ & $-11.52$ \\
+$0.99$ & $+1048.5$ & $+533.4$ & $+515.0$ & $+19.12$ & $-117.6$ & $-59.90$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{CEMZ Shockwave Causality and Zero Birefringence}
+
+To test high-energy eikonal causality~\cite{Camanho2016}, consider a transverse-traceless probe graviton
+with polarization $(e_\oplus, e_\otimes)$ ($e_\oplus^2 + e_\otimes^2 = 1$) and lightcone momentum
+$k_v = -E_2 < 0$ crossing a smeared Aichelburg--Sexl gravitational shockwave
+$ds^2 = -du\,dv + H(u, \mathbf{x}_\perp)du^2 + d\mathbf{x}_\perp^2$ sourced by a null particle of energy
+$E_1$ ($H(u, r) = -8GE_1\ln(r/L)\chi(u)$, $\int\chi\,du = 1$, longitudinal inverse smearing width
+$\ell_u^{-1} := \int\chi^2 du$).
+
+\begin{proposition}[Shockwave Shapiro Positivity and Exact Non-Birefringence]\label{prop:cemz}
+In the local EFT validity regime $b \gg \sqrt{\tau}$, $\tau E_2/\ell_u \ll 1$, and
+$\tau^3 G E_1 E_2^2/(b^4\ell_u) \ll 1$ (so the longitudinal momentum transfer $q_u \sim \ell_u^{-1}$
+stays below the cutoff and the GR Shapiro delay $4GE_1\ln(L^2/b^2)$ remains leading):
+\begin{enumerate}
+  \item A generic six-derivative cubic Weyl term $\alpha_{W^3} I_1$
+    ($I_1 := W_{\mu\nu}{}^{\rho\sigma} W_{\rho\sigma}{}^{\alpha\beta} W_{\alpha\beta}{}^{\mu\nu}$)
+    shifts the Shapiro time delay by
+    $\Delta v_{\oplus/\otimes}^{(R+\alpha_{W^3}I_1)}(b) = 4GE_1[\ln(L^2/b^2) \pm 288\alpha_{W^3}/b^4]$,
+    producing an unavoidable time advance for one polarization regardless of the sign of $\alpha_{W^3}$.
+    In $\Phid$, this splitting vanishes identically ($\alpha_{W^3} = 0$) both by the $4\mathrm{D}$
+    Lovelock cancellation of $a_3^{\mathrm{int}}$ and by $M_3 = f'(0) = 0$ for even filters.
+  \item For the quartic Weyl action~\eqref{eq:w4-action} on a curved tidal shockwave
+    $H = H_0 + \frac{1}{2}A_p(x^2-y^2) + A_x xy$, exact $O(\varepsilon)$ lightcone Weyl expansion yields
+    the $O(E_2^3)$ eikonal phase shift $\delta^{(W^4)}(E_2)$, corresponding to phase delay
+    $\Delta v_{\mathrm{phase}}^{(W^4)} := \delta^{(W^4)}/E_2$ and CEMZ wavepacket group Shapiro delay
+    $\Delta v_{\mathrm{group}}^{(W^4)} := \partial\delta^{(W^4)}/\partial E_2 = 3\Delta v_{\mathrm{phase}}^{(W^4)}$:
+    \begin{equation}\label{eq:cemz-w4}
+      \begin{aligned}
+        \Delta v_{\mathrm{phase}}^{(W^4)} &= \frac{1}{3}\Delta v_{\mathrm{group}}^{(W^4)} \\
+        &= +128 E_2^2\!\int_{-\infty}^{\infty}\!\Bigl[\alpha_1(A_p e_\oplus + A_x e_\otimes)^2 \\
+        &\qquad\qquad\qquad + \alpha_2(A_p e_\otimes - A_x e_\oplus)^2\Bigr]du,
+      \end{aligned}
+    \end{equation}
+    which specializes at impact parameter $\mathbf{b} = (b, 0)$ to
+    $\Delta v_{\mathrm{phase},\oplus/\otimes}^{(W^4)}(b) = +8192\,\alpha_{1,2}(GE_1)^2 E_2^2/(b^4\ell_u)$
+    and $\Delta v_{\mathrm{group},\oplus/\otimes}^{(W^4)}(b) = +24576\,\alpha_{1,2}(GE_1)^2 E_2^2/(b^4\ell_u)$. This
+    $O((GE_1)^2\alpha_\lambda)$ shift arises from two classical background Weyl insertions into the
+    quartic graviton contact vertex, whose polarization-tensor coupling $\alpha_\lambda \in \{\alpha_1, \alpha_2\}$
+    matches the forward four-graviton contact amplitude
+    $\mathcal{M}_{\mathrm{fwd}}(\oplus, \lambda) = 16 s^4\tilde{\alpha}_\lambda/M_{\mathrm{Pl}}^4$
+    ($\tilde{\alpha}_\lambda := \frac{M_{\mathrm{Pl}}^2}{2}\alpha_\lambda$,~\cite{Helminen2026Hodge})
+    with identical sign and $\alpha_1/\alpha_2$ tensor structure. By the $\mathrm{SO}(2)$ identity
+    $(A_p e_\oplus + A_x e_\otimes)^2 + (A_p e_\otimes - A_x e_\oplus)^2 = (A_p^2 + A_x^2)(e_\oplus^2 + e_\otimes^2)$,
+    Bel--Robinson ($\alpha_1 = \alpha_2 = c_4 > 0$) uniquely enforces exact zero graviton birefringence
+    and a strictly positive $W^4$ Shapiro correction, whereas completely monotone exponential kernels
+    ($f(u) = e^{-u} = e^{-\tau\Delta}$, $M_4 > 0$, $c_4 < 0$) yield a negative correction.
+\end{enumerate}
+\end{proposition}
+
+% ============================================================================
+\section{Exact All-\texorpdfstring{$\ell$}{l} Schwarzschild Tidal Love Numbers and Kerr \texorpdfstring{$O(a/M)$}{O(a/M)} Parity}\label{sec:love}
+% ============================================================================
+
+In $4\mathrm{D}$ vacuum general relativity, conservative static tidal Love numbers vanish identically at
+every multipole $\ell \ge 2$~\cite{BinningtonPoisson2009,DamourNagar2009,KolSmolkin2012,Charalambous2021,Hui2022Ladder,IvanovZhou2023},
+whereas eight-derivative $W^4$ operators induce nonzero tidal deformability~\cite{Cardoso2018,DeLuca2023}.
+Because the Bel--Robinson operator $\mathcal{L}_{\mathrm{BR}} = c_4[(W_L^2)^2 + (W_L\widetilde{W}_L)^2]$
+is classically invariant under linearized electric--magnetic $\mathrm{SO}(2)$ duality rotations, it is
+natural to ask whether its static electric ($k_\ell^{(E)}$, polar) and magnetic ($k_\ell^{(B)}$, axial)
+tidal responses approach equality $k_\ell^{(E)}/k_\ell^{(B)} \to +1$ as $\ell \to \infty$ (mirroring
+large-$\ell$ eikonal quasinormal mode isospectrality~\cite{Endlich2017,Cardoso2018,deRham2020QNM}). We prove from exact
+first-principles $4\mathrm{D}$ perturbation equations that static electric--magnetic Love duality is
+permanently broken at Bel--Robinson for every $\ell \ge 2$, with a magnetic sign flip at $\ell = 3$ and
+exact all-$\ell$ limit $-\frac{231}{109}$.
+
+\subsection{Asymptotic Normalization Conventions and All-\texorpdfstring{$\ell$}{l} Proof}
+
+In Schwarzschild coordinates with background metric ansatz
+$ds^2 = -e^{2\Phi(r)}f(r)\,dt^2 + f(r)^{-1}dr^2 + r^2 d\Omega^2$ and $f_0(r) = 1 - \frac{2M}{r}$ (setting
+$M = 1$ in dimensionless units $r \to r/M$, $\lambda := \ell(\ell+1)$), we expand around the
+$O(\alpha_1)$-corrected static background $\delta\Phi = -1792\alpha_1/r^9$,
+$\delta f = (4608/r^9 - 8576/r^{10})\alpha_1$. Using the standard Regge--Wheeler static axial ansatz
+$h_{t\phi} = \varepsilon h_0(r)\sin\theta\,\partial_\theta P_\ell(\cos\theta)$,
+$h_{r\phi} = \varepsilon h_1(r)\sin\theta\,\partial_\theta P_\ell(\cos\theta)$ and perturbed-background
+four-field polar ansatz $h_{tt} = \varepsilon e^{2\Phi(r)}f(r) H_0 P_\ell$,
+$h_{rr} = \varepsilon f(r)^{-1} H_2 P_\ell$,
+$h_{AB} = \varepsilon r^2(K \gamma_{AB} P_\ell + G \nabla_A\nabla_B P_\ell)$
+(with $f \to f_0, \Phi \to 0$ at $O(\alpha^0)$), the linear master equations read
+\begin{equation}\label{eq:rwz-static}
+  \begin{aligned}
+    r^2 f_0\,h_0'' - \Bigl(\lambda - \frac{4M}{r}\Bigr)h_0 &= S_B(r), \\
+    \frac{d}{dr}\!\bigl[r(r-2M)H_0'\bigr] - \Bigl[\lambda + \frac{4M^2}{r(r-2M)}\Bigr]H_0 &= S_E(r).
+  \end{aligned}
+\end{equation}
+Following the convention of Cardoso~\emph{et al.}~\cite{Cardoso2018} and De~Luca, Khoury, and
+Wong~\cite{DeLuca2023} (related to Binnington--Poisson~\cite{BinningtonPoisson2009} and
+Damour--Nagar~\cite{DamourNagar2009} by the stated factors of $2^{2\ell+1}$ and $(\ell+1)/\ell$),
+the static electric/magnetic Love numbers $k_\ell^{(E,B)}$ and classical logarithmic RG beta functions
+$\beta_\ell^{(E,B)} := \mu\frac{d k_\ell^{(E,B)}}{d\mu}$ are defined by the large-$r$ expansions of the
+horizon-regular solutions:
+\begin{equation}\label{eq:love-norm}
+  \begin{aligned}
+    H_0(r) &= r^\ell\Bigl[\mathrm{poly}_{<2\ell+1}\!\Bigl(\frac{2M}{r}\Bigr) \\
+      &\quad + 2\Bigl(\frac{2M}{r}\Bigr)^{2\ell+1}\!\Bigl(k_\ell^{(E)} + \beta_\ell^{(E)}\ln\frac{r}{2M}\Bigr)\bigl(1+O(r^{-1})\bigr)\Bigr], \\
+    h_0(r) &= r^{\ell+1}\Bigl[\mathrm{poly}_{<2\ell+1}\!\Bigl(\frac{2M}{r}\Bigr) \\
+      &\quad - \frac{2(\ell+1)}{\ell}\Bigl(\frac{2M}{r}\Bigr)^{2\ell+1}\!\Bigl(k_\ell^{(B)} + \beta_\ell^{(B)}\ln\frac{r}{2M}\Bigr) \\
+      &\quad \times\bigl(1+O(r^{-1})\bigr)\Bigr].
+  \end{aligned}
+\end{equation}
+Expanding the full $4\mathrm{D}$ covariant action $\sqrt{-g}[R + \alpha_1(W_L^2)^2 + \alpha_2(W_L\widetilde{W}_L)^2]$
+to $O(\varepsilon^2)$ in exact rational arithmetic verifies the off-shell GR operators, perturbed Bianchi
+identities ($\equiv 0$), and ingoing Eddington--Finkelstein horizon regularity: $h_1 \equiv 0$ by
+$t \to -t$ symmetry; expanding $h_0 = h_0^{(0)} + \alpha_1 h_0^{(\alpha_1)} + \alpha_2 h_0^{(\alpha_2)}$
+around the $\alpha_1$-shifted horizon $r_H = 2 - \frac{5}{4}\alpha_1$ yields
+$h_0^{(\alpha_1)}(2) = \frac{5}{4}h_0^{(0)\prime}(2)$ and $h_0^{(\alpha_2)}(2) = 0$; and eliminating the
+$1/(r-r_H)$ pole in $h_{rr}^{\mathrm{EF}}$ requires $H_0(r_H) + H_2(r_H) = 0$ (satisfied with
+$H_0^{(0)}(2) = H_2^{(0)}(2) = 0$ in vacuum GR).
+
+\begin{theorem}[All-$\ell$ Static Tidal Love Numbers and Permanent Duality Breaking]\label{thm:love}
+Under the normalization~\eqref{eq:love-norm} for static multipole perturbations ($\ell \ge 2$, $M = 1$)
+around Schwarzschild in the general parity-even $W^4$ EFT~\eqref{eq:w4-action}:
+\begin{enumerate}
+  \item \emph{(Finite Love numbers at $\ell = 2, 3$ and octupole sign flip.)} Logarithmic running
+    vanishes identically at $\ell = 2, 3$, yielding exact rational tidal Love numbers:
+    \begin{equation}\label{eq:love-23}
+      \begin{aligned}
+        k_2^{(E)} &= \frac{63}{50}\alpha_1, \qquad
+        k_2^{(B)} = -\frac{27}{50}\alpha_1 + \frac{3}{5}\alpha_2, \\
+        k_3^{(E)} &= \frac{99}{8}\alpha_1, \qquad
+        k_3^{(B)} = -\frac{417}{56}\alpha_1 + \frac{129}{28}\alpha_2.
+      \end{aligned}
+    \end{equation}
+    The $\ell = 2$ entries agree with~\cite{Cardoso2018,DeLuca2023} up to convention scaling; at
+    Bel--Robinson ($\alpha_1 = \alpha_2 = c_4 > 0$), $k_2^{(E)}/k_2^{(B)} = +21 > 0$, whereas
+    $k_3^{(B)}|_{\mathrm{BR}} = -\frac{159}{56}c_4 < 0$ flips sign, giving
+    $k_3^{(E)}/k_3^{(B)}|_{\mathrm{BR}} = -\frac{231}{53} \approx -4.3585$.
+  \item \emph{(Exact all-$\ell$ classical RG running onset at $\ell_{\mathrm{crit}} = 4$.)} For every
+    $\ell \ge 4$, the decaying tail acquires a gauge-invariant logarithmic running
+    $\beta_\ell^{(E,B)}\ln(r/2M)$ (Table~\ref{tab:love}) with $\beta_\ell^{(E,\alpha_2)} \equiv 0$,
+    closed-form pure-$\alpha_2$ axial beta function
+    \begin{equation}\label{eq:beta-B2-closed}
+      \begin{aligned}
+        \beta_\ell^{(B,\alpha_2)} &= -\frac{\ell^4(\ell-3)(\ell-2)(\ell-1)^4(\ell+1)^2}{403200\,(2\ell+1)} \\
+        &\quad \times (\ell+2)^4(\ell+3)(\ell+4)(13\lambda - 113) \\
+        &\quad \times \left[\frac{(\ell-2)!(\ell+1)!}{(2\ell)!}\right]^2\alpha_2,
+      \end{aligned}
+    \end{equation}
+    and exact degree-$3$ rational ratios in $\lambda := \ell(\ell+1)$ for all $\ell \ge 4$:
+    \begin{equation}\label{eq:love-all-ell}
+      \begin{aligned}
+        \frac{\beta_\ell^{(B,\alpha_1)}}{\beta_\ell^{(B,\alpha_2)}} &=
+          -\frac{2353\lambda^3 - 35477\lambda^2 + 154782\lambda - 214200}{72\,\lambda(\lambda - 2)(13\lambda - 113)}, \\
+        \frac{\beta_\ell^{(E,\alpha_1)}}{\beta_\ell^{(B,\alpha_2)}} &=
+          +\frac{3003\lambda^3 - 37191\lambda^2 + 100170\lambda - 37800}{72\,\lambda(\lambda - 2)(13\lambda - 113)}.
+      \end{aligned}
+    \end{equation}
+  \item \emph{(Strict monotonic separation and permanent duality breaking.)} For every integer $\ell \ge 4$,
+    the Bel--Robinson ($\alpha_1 = \alpha_2$) ratio obeys the strict bound
+    \begin{equation}\label{eq:love-limit}
+      \begin{aligned}
+        &\left.\frac{\beta_\ell^{(E)}}{\beta_\ell^{(B)}}\right|_{\mathrm{BR}}
+        = -\frac{231}{109} \\
+        &\;\; - \frac{15120(121\lambda^2 - 1394\lambda + 3000)}{109(1417\lambda^3 - 25469\lambda^2 + 138510\lambda - 214200)} \\
+        &\;\; < -\frac{231}{109} < 0 < +1,
+      \end{aligned}
+    \end{equation}
+    converging monotonically to $\lim_{\ell\to\infty}\beta_\ell^{(E)}/\beta_\ell^{(B)} = \frac{231\alpha_1}{72\alpha_2 - 181\alpha_1}$
+    ($-\frac{231}{109} \approx -2.1193$ at Bel--Robinson, with Stirling envelope
+    $\beta_\ell^{(B,\alpha_2)} \sim -\frac{13\pi}{806400}\ell^{18}16^{-\ell}\alpha_2$). Asymptotic
+    electric--magnetic Love duality ($+1$) holds exclusively on the non-Bel--Robinson ray
+    $\alpha_2/\alpha_1 = 103/18 \approx 5.7222$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Set $M = 1$ and $\lambda := \ell(\ell+1)$. The horizon-regular static GR multipole solutions of~\eqref{eq:rwz-static}
+are terminating Gauss hypergeometric polynomials,
+\begin{align}
+  h_0^{(0)}(r) &= r^{\ell+1}\,{}_2F_1\!\left(1-\ell,\,-\ell-2;\,-2\ell;\,\frac{2}{r}\right) \notag\\
+    &= N_B(\ell)(r-2)\sum_{m=2}^{\ell} p_m(\ell)\,r^{m}, \label{eq:h0-2f1}\\
+  H_0^{(0)}(r) &= r^{\ell}\!\left(1-\frac{2}{r}\right)\!{}_2F_1\!\left(2-\ell,\,-\ell;\,-2\ell;\,\frac{2}{r}\right) \notag\\
+    &= N_E(\ell)(r-2)\sum_{m=2}^{\ell} q_m(\ell)\,r^{m-1}, \label{eq:H0-2f1}
+\end{align}
+where the ${}_2F_1$ series in $h_0^{(0)}$ terminates at $n = \ell - 1$ (lowest power $r^2$),
+$N_B(\ell) = (-1)^\ell 2^\ell (\ell-2)!(\ell+1)!/(2\ell)!$, $N_E(\ell) = N_B(\ell)/(\ell+1)$,
+$q_m(\ell) = (m+1)p_m(\ell)$, and reversing the terminating series yields
+\begin{equation}\label{eq:pm-poch}
+  p_m(\ell) = \frac{(-1)^m}{2^m (m-2)!(m+1)!}\prod_{k=0}^{m-1}\bigl(\lambda - k(k+1)\bigr).
+\end{equation}
+Every ascending coefficient $p_m, q_m$ is therefore an exact degree-$m$ polynomial in $\lambda$ alone,
+vanishing identically for $m > \ell$.
+
+For the four-field polar quadratic Lagrangian $\mathcal{L}_{\mathrm{pol}}^{(2)} = U^\top(M_{W_1} + M_{\mathrm{BG}})U$
+with $U = (H_0, H_0', H_0'', H_2, H_2', H_2'', K, K', K'', G, G', G'')^\top$, naive angular-derivative
+counting allows at most four $S^2$ derivatives ($\lambda^2$ per $\delta W$, hence $\lambda^4$ in
+$(\delta W)^2$ and $W_0^2\delta^2(W^2)$); however, an $r$-independent $G\nabla_A\nabla_B P_\ell$ mode is
+a pure $4\mathrm{D}$ diffeomorphism along $S^2$ (inducing zero intrinsic curvature, $\delta R^{(2)} = 0$),
+which cancels the highest $G^2\lambda^4$ term identically in both $(\delta W)^2$ and $W_0^2\delta^2(W^2)$
+and fixes $\deg_\lambda M_{W_1,\mathrm{BG}} \le 3$. Exact rational reconstruction over $\mathbb{F}_p$ of
+the $72$ linear-equation entries ($45$ upper-triangular $(H_0, H_2, K)$ entries plus $27$ couplings to
+$G$, as the $6$ $G\times G$ entries drop out at $G = 0$) from $\ell \in \{2, 3, 4, 5\}$---interpolated
+symbolically in $\mathbb{Q}(\lambda, r)$ from the exact $\mathbb{Q}(r)$ matrices and independently
+verified on all $72/72$ entries at held-out $\ell = 6, 7$ and $r = 7, 11$---and symbolic all-$\ell$ Bianchi reduction
+certify $\mathrm{Bianchi}(M_{W_1} + M_{\mathrm{BG}}) \equiv (0,0)$ identically in $\lambda$ and cancel all
+$\lambda(\lambda-2)$ denominators, collapsing the $4\mathrm{D}$ polar perturbation equation for every $\ell$
+to the closed-form master source $S_E(r) = \alpha_1 r(r-2)[C_H H_0^{(0)} + C_{H'} H_0^{(0)\prime}]$ with
+\begin{equation}\label{eq:polar-master}
+  \begin{aligned}
+    r(r-2)C_H &= -\frac{128}{r^{10}(r-2)^2}\bigl[9\lambda^2 r^2(r-2)^2 \\
+      &\qquad + \lambda r\,Q_3(r) + Q_0(r)\bigr], \\
+    r(r-2)C_{H'} &= +\frac{256}{r^9(r-2)}\bigl[48\lambda r(r-2)^2 \\
+      &\qquad + 432r^3 - 3114r^2 + 7237r - 5481\bigr],
+  \end{aligned}
+\end{equation}
+where $Q_3(r) = 510r^3 - 3198r^2 + 6689r - 4666$ and $Q_0(r) = -432r^3 + 5454r^2 - 16192r + 14112$.
+Similarly, the $3\times 3$ axial Lagrangian yields
+$S_B(r) = r^2 f_0[(C_h^{(\alpha_1)}\alpha_1 + C_h^{(\alpha_2)}\alpha_2)h_0^{(0)} + (C_{h'}^{(\alpha_1)}\alpha_1 + C_{h'}^{(\alpha_2)}\alpha_2)h_0^{(0)\prime}]$
+with ($M = 1$, $r^2 f_0 = r(r-2)$)
+\begin{equation}\label{eq:axial-master}
+  \begin{aligned}
+    C_h^{(\alpha_2)} &= -\frac{1152\lambda\bigl[(\lambda+14)r - 32\bigr]}{r^{10}(r-2)}, \quad
+      C_{h'}^{(\alpha_2)} = +\frac{9216\lambda}{r^9}, \\
+    C_h^{(\alpha_1)} &= -\frac{128}{r^{11}(r-2)^2}\bigl[\lambda r(144r^2 - 558r + 545) \\
+      &\qquad - 432r^2 + 1646r - 1584\bigr], \\
+    C_{h'}^{(\alpha_1)} &= +\frac{2304(8r - 11)}{r^{10}}.
+  \end{aligned}
+\end{equation}
+By variation of parameters against the constant GR Wronskians ($W_B = -(2\ell+1)$ for
+$h_0'' - \frac{\lambda - 4/r}{r^2 f_0}h_0 = \frac{S_B}{r^2 f_0}$ and $p(r)W_E = -(2\ell+1)$ with
+$p(r) := r(r-2M)$ for the Sturm--Liouville polar operator), the logarithmic running coefficients in~\eqref{eq:love-norm} are
+determined purely by the $r^{-1}$ residues:
+\begin{equation}\label{eq:beta-residues}
+  \begin{aligned}
+    \beta_\ell^{(B)} &= \frac{\ell\,N_B(\ell)^2}{2(\ell+1)(2\ell+1)2^{2\ell+1}}\operatorname*{Res}_{r=0}\!\left[\frac{h_0^{(0)}S_B}{N_B(\ell)^2\,r^2 f_0}\right], \\
+    \beta_\ell^{(E)} &= -\frac{N_E(\ell)^2}{(2\ell+1)2^{2\ell+2}}\operatorname*{Res}_{r=0}\!\left[\frac{H_0^{(0)}S_E}{N_E(\ell)^2}\right].
+  \end{aligned}
+\end{equation}
+Because the $(r-2)$ factors in $h_0^{(0)}$ and $H_0^{(0)}$ cancel all horizon poles at $r = 2$
+identically, both integrands in~\eqref{eq:beta-residues} are pure Laurent polynomials in $r$ whose
+$r \to \infty$ coefficient of $r^{-1}$ coincides with $\operatorname{Res}_{r=0}$.
+Because the $W^4$ sources decay at most as $r^{-11}$, only finite Cauchy convolutions of $p_m, q_m$ with
+$m_1 + m_2 \le 10$ enter~\eqref{eq:beta-residues}. Evaluating these finite $\lambda$-polynomial convolutions
+(independently formalized for all $\ell \in \Z$ in Lean~4 Theorem~9) extracts the universal onset factor
+$\lambda^2(\lambda-2)^3(\lambda-6)(\lambda-12)$---proving $\beta_\ell^{(E,B)} = 0$ at $\ell = 2, 3$ and
+nonzero for all $\ell \ge 4$---and yields~\eqref{eq:beta-B2-closed}--\eqref{eq:love-all-ell} identically.
+Evaluating the finite radial integrals at $\ell = 2, 3$ gives~\eqref{eq:love-23}, while independent
+large-$r$ Frobenius recurrences confirm~\eqref{eq:beta-B2-closed}--\eqref{eq:love-all-ell} with zero
+rational error across $\ell = 4, \dots, 10$. Finally, setting $\alpha_1 = \alpha_2$ gives~\eqref{eq:love-limit}; substituting $\lambda = t + 20$
+($t \ge 0$ for all $\ell \ge 4$) renders both the numerator $N(t) = 121t^2 + 3446t + 23520 > 0$ and
+denominator $D(t) = 1417t^3 + 59551t^2 + 820150t + 3704400 > 0$ strictly positive, while
+$N'(t)D(t) - N(t)D'(t) = -(171457 t^4 + 9765964 t^3 + 205958116 t^2 + 1904814240 t + 6524565600) < 0$
+for all $t \ge 0$ (also certified in Lean~4 Theorem~9), establishing strict monotonic convergence from
+below with $\beta_\ell^{(E)}/\beta_\ell^{(B)}|_{\mathrm{BR}} < -\frac{231}{109} < +1$ for every $\ell \ge 4$.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Exact rational Schwarzschild tidal Love numbers ($\ell = 2, 3$) and classical RG beta
+functions ($\ell \ge 4$, $M = 1$) in~\eqref{eq:w4-action} under normalization~\eqref{eq:love-norm},
+with Bel--Robinson ($\alpha_1 = \alpha_2 = c_4$) ratio $E/B$. In the $\ell \to \infty$ row, values are
+normalized by $\beta_\ell^{(B,\alpha_2)}/\alpha_2$.}
+\label{tab:love}
+\scriptsize
+\renewcommand{\arraystretch}{1.32}
+\setlength{\tabcolsep}{1.7pt}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$\ell$ & Electric ($E$) & Magnetic ($B$, axial) & BR $B$ & BR $E/B$ \\
+\midrule
+$2$ & $+\frac{63}{50}\alpha_1$ & $-\frac{27}{50}\alpha_1 + \frac{3}{5}\alpha_2$ & $+\frac{3}{50}c_4$ & $+21$ \\
+$3$ & $+\frac{99}{8}\alpha_1$ & $-\frac{417}{56}\alpha_1 + \frac{129}{28}\alpha_2$ & $-\frac{159}{56}c_4$ & $-\frac{231}{53}$ \\
+$4$ & $-315\,\alpha_1$ & $+213\,\alpha_1 - 108\,\alpha_2$ & $+105\,c_4$ & $-3$ \\
+$5$ & $-\frac{70245}{44}\alpha_1$ & $+\frac{50043}{44}\alpha_1 - \frac{5817}{11}\alpha_2$ & $+\frac{26775}{44}c_4$ & $-\frac{223}{85}$ \\
+$6$ & $-\frac{4473630}{1573}\alpha_1$ & $+\frac{252210}{121}\alpha_1 - \frac{1454880}{1573}\alpha_2$ & $+\frac{1823850}{1573}c_4$ & $-\frac{2367}{965}$ \\
+$7$ & $-\frac{4730859}{1690}\alpha_1$ & $+\frac{38802771}{18590}\alpha_1 - \frac{1673784}{1859}\alpha_2$ & $+\frac{22064931}{18590}c_4$ & $-\frac{826023}{350237}$ \\
+$\infty$ & $+\frac{77}{24}\alpha_1$ & $-\frac{181}{72}\alpha_1 + \alpha_2$ & $-\frac{109}{72}c_4$ & $\mathbf{-\frac{231}{109}}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Hypergeometric tail-boosting mechanism]\label{rem:tail-boost}
+Why does static Love duality fail at $\ell \to \infty$ even though dynamical eikonal quasinormal modes
+become isospectral? In the exact static GR axial solution
+$h_0^{(0)}(r) = \sum_{m=0}^{\ell-1} a_m (2M)^m r^{\ell+1-m}$ (terminating at $m = \ell - 1$, lowest
+power $r^2$), shifting the summation index downward by $s$ boosts the hypergeometric coefficient by
+$a_{\ell-1-s}/a_{\ell-1} \sim \ell^{2s}$. Consequently, a perturbation operator scaling as $\ell^{2p}/r^q$
+enters the $r^{-1}$ logarithmic residue at excess $\ell$-degree $E(p, q) = 2p + 2(q - 10)$ above the
+baseline $\ell^{16}$ (total unnormalized degree $\ell^{16+E} = \ell^{20} = \lambda^{10}$). The leading
+gradient term $(p, q) = (2, 10)$, the static tadpole $2\alpha_1 W_0^2\,\delta_2(W^2)$ at $(1, 11)$, and
+the $O(\alpha_1)$ background shift at $(0, 12)$ all tie identically at $E(p, q) = 4$. The exact
+Pochhammer convolutions decompose the asymptotic limits into $\mathrm{W1} + \mathrm{BG}$ splits in both
+sectors: axial $-\frac{8041}{3456} - \frac{647}{3456} = -\frac{181}{72}$ and polar
+$+\frac{50773829}{15966720} + \frac{452731}{15966720} = +\frac{77}{24}$, proving that static tadpole and
+background backreaction survive unsuppressed at leading $\ell^{18} 16^{-\ell}$ order
+(Fig.~\ref{fig:kerr-love}(c)).
+\end{remark}
+
+\subsection{Spinning Kerr \texorpdfstring{$O(a/M)$}{O(a/M)} Static Parity Selection Rule}
+
+Extending the static $4\mathrm{D}$ covariant $W^4$ expansion to slowly rotating Kerr black holes at linear
+order in spin $O(a/M)$ (with $z := 2M/r$ and exact static vacuum GR polar/axial modes) reveals a crisp
+angular-momentum parity selection rule:
+\begin{proposition}[Slow-Spin Kerr $O(a/M)$ Static Parity Selection Rule]\label{prop:kerr-parity}
+At $O(a/M)$ on a spinning Kerr background in the parity-even $W^4$ action~\eqref{eq:w4-action} (setting
+$M = 1$ with $a/M$ factored out of $g_{t\phi}^{(1)} = -2\sin^2\theta/r$):
+\begin{enumerate}
+  \item \emph{(Exact same-$\ell$ parity protection for all $\ell, m$.)} Because the $O(a/M)$ frame-dragging
+    metric $g_{t\phi}^{(1)} \propto \sin\theta\,\partial_\theta P_1$ is an $\ell = 1$ axial (parity $+1$)
+    perturbation, coupling a polar $\ell_E$ mode (parity $(-1)^{\ell_E}$) and an axial $\ell_B$ mode
+    (parity $(-1)^{\ell_B+1}$) in any parity-even action requires $(-1)^{\ell_E+\ell_B+1} = +1$ and
+    $|\ell_E - \ell_B| \le 1$, forbidding $\ell_E = \ell_B$ identically for all $\ell, m$ (verified
+    directly for $\ell = 2$, $m \in \{0, \pm 2\}$ in $4\mathrm{D}$ covariant jet arithmetic to
+    $< 2.6\times 10^{-15}$).
+  \item \emph{(Uncancelled $\Delta\ell = \pm 1$ spin-induced parity mixing.)} Frame-dragging couples
+    opposite-parity multipoles differing by $\Delta\ell = \pm 1$: for the static $\ell = 2, m = 0$ polar
+    mode ($H_0(r) = H_2(r) = r(r-2)$, $K(r) = r^2 - 2$, $G = 0$) and $\ell = 3, m = 0$ axial mode
+    ($h_{t\phi} = -3 h_0^{(0)}|_{\ell=3}\sin\theta\,\partial_\theta P_3 = r^2(r-2)(3r-4)\sin^2\theta\,P_3'$),
+    the $S^2$-integrated bilinear densities
+    $\mathcal{I}_{2E,3B}^{(\mathcal{O})}(z) := \int_{S^2} d\theta\,d\phi\,\sqrt{-g}\,\mathcal{O}\big|_{O(\chi\varepsilon_E\varepsilon_B)}$
+    evaluate to the exact closed-form polynomials
+    \begin{equation}\label{eq:kerr-dl1}
+      \begin{aligned}
+        \mathcal{I}_{2E,3B}^{(W\widetilde{W})^2}(z)
+          &= \frac{10368\pi}{35}\,z^4\bigl(200 - 220 z + 2 z^2 \\
+          &\qquad\qquad\quad + 50 z^3 - 15 z^4\bigr), \\
+        \mathcal{I}_{2E,3B}^{(W^2)^2}(z)
+          &= \frac{576\pi}{35}\,z^4\bigl(-72 - 168 z + 168 z^2 \\
+          &\qquad\qquad\quad + 9 z^3 - 20 z^4 + 34 z^5\bigr),
+      \end{aligned}
+    \end{equation}
+    (verified against full $4\mathrm{D}$ covariant integration to $< 10^{-9}$), whose Bel--Robinson sum
+    $\mathcal{I}_{2E,3B}^{(W^2)^2} + \mathcal{I}_{2E,3B}^{(W\widetilde{W})^2} = \frac{576\pi}{35}z^4(3528 - 4128z + 204z^2 + 909z^3 - 290z^4 + 34z^5) \neq 0$
+    explicitly proves that $\Delta\ell = \pm 1$ mixing is \emph{not} cancelled at $\alpha_1 = \alpha_2$.
+\end{enumerate}
+\end{proposition}
+
+% ============================================================================
+\section{Ringdown Helicity-Krylov Spectroscopy, Real GWOSC Data (\texttt{GW250114}), and Area-Metric Comparison}\label{sec:gw}
+% ============================================================================
+
+\subsection{Observable Dictionary, QNM Shift Model, and Colored-Noise Forecasts}
+
+Whereas static tidal responses permanently break Bel--Robinson duality, dynamical quasinormal modes
+(QNMs) at $\ell \ge 3$ separate Bel--Robinson ($\alpha_1 = \alpha_2$) from generic $W^4$ ($\alpha_2 = 0$)
+and parity-odd dynamical Chern--Simons (dCS) gravity~\cite{AlexanderYunes2009,Giesler2019,Isi2019}. To
+keep this section self-contained, we first state our exact observable definitions and QNM shift model.
+
+Given windowed linear gravitational-wave polarizations $(h_+(t), h_\times(t))$ with window $w(t)$
+(Blackman for noise-free multipole benchmarks; causal ringdown window for colored-noise and GWOSC data),
+we form the unitary circular helicity streams
+\begin{equation}\label{eq:hRL-def}
+  h_{R,L}(t) := \frac{1}{\sqrt{2}}\bigl(h_+(t) \pm i\,h_\times(t)\bigr)\,w(t),
+\end{equation}
+and define their discrete Fourier transform with the $+i\omega_k t_n$ convention
+$\tilde{h}(\omega_k) := \frac{1}{N}\sum_{n=0}^{N-1} h(t_n)e^{+i\omega_k t_n}$ (matching \texttt{ifft}, so
+a damped QNM $e^{-i\omega_0 t}$ maps to $+\omega_0 > 0$). For a band $\Omega = [\omega_{\min}, \omega_{\max}]$
+($\omega_{\min} > 0$) and power spectrum $S_z(\omega_k) := |\tilde{z}(\omega_k)|^2$, we define:
+\begin{itemize}
+  \item \emph{Two-sided spectral centroid $a_0^{\mathrm{2s}}$ and one-sided helicity centroid asymmetry
+    $\Delta a_0^{\mathrm{hel}}$:}
+    \begin{equation}\label{eq:a0-defs}
+      \begin{aligned}
+        a_0^{\mathrm{2s}}(z) &:= \frac{\sum_{|\omega_k|\in\Omega}\omega_k S_z(\omega_k)}{\sum_{|\omega_k|\in\Omega} S_z(\omega_k)}, \\
+        \Delta a_0^{\mathrm{hel}} &:= a_0(h_R\big|_{+\Omega}) - a_0(h_L\big|_{+\Omega}),
+      \end{aligned}
+    \end{equation}
+    where $a_0(z|_{+\Omega}) := \sum_{\omega_k\in\Omega}\omega_k\mu_k$ with $\mu_k := S_z(\omega_k)/\sum_{j\in\Omega}S_z(\omega_j)$,
+    and $\Delta a_0(\iota)$ denotes $\Delta a_0^{\mathrm{hel}}$ at binary inclination $\iota$.
+  \item \emph{Lanczos--Krylov complexity spreads $\Delta C_K^{\mathrm{hel}}$ and $\Delta C_K^{\mathrm{pol\text{-}ax}}$:}
+    Applying $n_K$ steps of symmetric Lanczos tridiagonalization~\cite{Parker2019Krylov} to multiplication
+    by $\omega$ on $L^2(\Omega, \mu)$ yields the Jacobi matrix $T = \mathrm{tridiag}(b_n, a_n, b_n)$
+    (with $a_0 = \sum\omega_k\mu_k$) and Krylov complexity
+    $C_K(z; \tau_K) := \sum_{n=0}^{n_K-1} n\,|\langle n|e^{-iT\tau_K}|0\rangle|^2$ ($n_K = 24$,
+    $\tau_K \in [0, 20M]$ for dimensionless benchmarks; $n_K = 16$, $\tau_K \in [0, 3/f_{220}]$ for GWOSC).
+    We then define
+    \begin{equation}\label{eq:dCK-defs}
+      \begin{aligned}
+        \Delta C_K^{\mathrm{hel}} &:= \max_{\tau_K}\bigl|C_K(h_R;\tau_K) - C_K(h_L;\tau_K)\bigr|, \\
+        \Delta C_K^{\mathrm{pol\text{-}ax}} &:= \max_{\tau_K}\bigl|C_K(h_+;\tau_K) - C_K(h_\times;\tau_K)\bigr|,
+      \end{aligned}
+    \end{equation}
+    together with the multipole-normalized ratios
+    $R_{3/2} := \Delta C_K^{\mathrm{pol\text{-}ax}}(\ell=3)/\Delta C_K^{\mathrm{pol\text{-}ax}}(\ell=2)$
+    and $R_{4/2} := \Delta C_K^{\mathrm{pol\text{-}ax}}(\ell=4)/\Delta C_K^{\mathrm{pol\text{-}ax}}(\ell=2)$.
+\end{itemize}
+
+For our spinning-Kerr ringdown forecasts, we pair a $12$-digit Teukolsky--Leaver continued-fraction GR Kerr
+QNM solver~\cite{Leaver1985} ($a_f \in [0, 0.90]$, Schwarzschild $(2,2,0)$ error $7.7\times 10^{-14}$) and
+exact spinning spin-weighted spheroidal harmonics ${}_{-2}S_{\ell m}(\iota; a_f\omega)$ with a transparent
+\emph{leading-order Schwarzschild-slope-on-Kerr-background} prescription:
+$\omega_{\ell m 0}^{(E,B)} = \omega_{\ell m 0}^{\mathrm{GR}}(a_f) + \epsilon\,\delta\omega_\ell^{(E,B)}$,
+where $\epsilon := c_4/(GM_f)^6$ (or dimensionless chiral coupling $\kappa$ for dCS) multiplies exact
+non-spinning ($a = 0$) hyperboloidal Chebyshev EFT frequency slopes:
+{\small
+\begin{equation}\label{eq:eft-slopes}
+  \begin{aligned}
+    \delta\omega_2^{\mathrm{BR,pol}} &= -0.1627{-}0.2464i, &
+      \delta\omega_2^{\mathrm{BR,ax}} &= -0.2719{-}0.4194i, \\
+    \delta\omega_3^{\mathrm{BR,pol}} &= -0.6129{-}0.5931i, &
+      \delta\omega_3^{\mathrm{BR,ax}} &= -0.5895{-}0.7476i, \\
+    \delta\omega_4^{\mathrm{BR,pol}} &= -1.3374{-}1.0477i, &
+      \delta\omega_4^{\mathrm{BR,ax}} &= -1.2746{-}1.1532i,
+  \end{aligned}
+\end{equation}}
+while generic $W^4$ ($\alpha_2 = 0$) keeps the same $\delta\omega_\ell^{\mathrm{pol}}$ but has tiny axial
+shifts $\delta\omega_{2,3,4}^{\mathrm{gen,ax}} = (-0.0816 - 0.0586i,\; +0.0046 - 0.0413i,\; +0.0384 - 0.0192i)$
+(full $12$-digit values in \texttt{verify\_paper.py}; cf.\ non-spinning $W^4$ QNM spectra
+in~\cite{deRham2020QNM,Cardoso2018}). This proxy is exact in the $a_f \to 0$ limit and retains exact GR
+Kerr frequencies and spheroidal mode mixing, whereas $O(a_f\epsilon)$ spin-EFT cross terms at $a_f = 0.68$
+require the modified Teukolsky equations of Cano~\emph{et al.}~\cite{Cano2023Teukolsky} and
+Li~\emph{et al.}~\cite{Li2023Teukolsky} and can shift the numerical $c_{90\%}$ thresholds by $O(1)$
+factors (analogous to the spin enhancement in Table~\ref{tab:kerr}) while preserving the $\ell = 3$
+bandwidth transition structure; the quantitative $c_{90\%}$ and AUROC thresholds below are therefore
+benchmark forecasts under this non-spinning-slope proxy. Our four main forecast findings are:
+\begin{enumerate}
+  \item \emph{Single-detector blindness vs.\ population inclination-parity disentanglement.} Every real
+    single-channel strain obeys $|a_0^{\mathrm{2s}}(h_{\mathrm{det}})| \le 9.95\times 10^{-17}$ across
+    all $(a_f, \iota, \kappa)$ (exact algebraic chirality blindness), while naive two-sided
+    $a_0^{\mathrm{2s}}(h_R)$ is strongly confounded by pure GR Kerr inclination and frame-dragging
+    (reaching $0.374\text{--}0.691$ for $\iota \neq 90^\circ$). Combining equatorial-belt band
+    localization ($\iota \in [55^\circ, 125^\circ]$) with the population-level inclination-parity even
+    stack $\frac{1}{2}[\Delta a_0(\iota) + \Delta a_0(\pi - \iota)]$ across binaries with complementary
+    inclinations (not a single-event observable) suppresses GR spin contamination by
+    $35\times\text{--}66\times$ on single-mode Kerr ($a_f = 0.30\text{--}0.90$) and
+    $7.0\times\text{--}26\times$ on $5$-mode ringdowns
+    ($(2,2,0)+(2,2,1)+(2,-2,0)+(3,3,0)+(2,1,0)$).
+  \item \emph{Spinning Kerr multipole suppression.} At $a_f = 0.68$, $\iota = 60^\circ$, $\epsilon = 0.015$
+    (Blackman window, band $[\omega_{\ell\ell 0}-0.35, \omega_{\ell\ell 0}+0.35]$), Bel--Robinson $W^4$
+    gives $\Delta C_K^{\mathrm{pol\text{-}ax}}(\ell=2,3,4) = (0.0416, 0.0280, 0.0196)$, i.e.\
+    $R_{3/2} = 0.67$, $R_{4/2} = 0.47$, whereas generic $W^4$ ($\alpha_2 = 0$) amplifies higher-$\ell$
+    splitting to $(0.0157, 0.0878, 0.1733)$, i.e.\ $R_{3/2} = 5.59$, $R_{4/2} = 11.04$---an
+    $\mathbf{8.85\times}$ ($\approx 8.9\times$) raw $\ell = 4$ suppression and a $\mathbf{23.48\times}$
+    ($\approx 23.5\times$) normalized $R_{4/2}$ suppression.
+  \item \emph{Complementarity across $84{,}400$ colored-noise ringdowns.} We benchmarked the
+    template-free rank-$2$ helicity-Krylov detector against a continuous variable-projection
+    Gauss--Newton $2$-pole matched filter (\texttt{MF-GLRT}) across \texttt{aLIGO~O4} ($\mathrm{SNR}=15$),
+    \texttt{aLIGO~O5} ($50$), \texttt{ET-D} ($150$)~\cite{Hild2011}, and \texttt{LISA}
+    ($500$)~\cite{Robson2019} ($a_f = 0.68$, $\iota = 75^\circ$). The $84{,}400$ simulated ringdowns
+    consist of exactly $164$ held-out test/signal cells $\times 500$ draws ($82{,}000$: $4$ detectors
+    $\times$ [$1$ null $+ 15$ single-mode $+ 1$ broadband null $+ 20$ broadband signal cells] plus
+    $4\times 4 = 16$ bandwidth-sweep cells) together with $8$ strictly disjoint GR null calibration
+    batches $\times 300$ draws ($2{,}400$, zero test leakage). Defining $c_{90\%}$ as the minimum coupling
+    reaching $\mathrm{AUROC} = 0.90$ (Fig.~\ref{fig:gw-krylov}(b)): on known single-mode $(2,2,0)$
+    injections, parametric \texttt{MF-GLRT} outperforms template-free Krylov by $1.34\times\text{--}2.10\times$
+    at \texttt{ET-D}/\texttt{LISA} (and $2.0\times\text{--}2.7\times$ on broadband Bel--Robinson, whose
+    signal concentrates at $\ell = 2$). Conversely, when unmodeled high-frequency chiral dispersion turns
+    on above $1.40\,\omega_{220}$, template-free \texttt{Helicity-Krylov} outperforms $1$-mode
+    \texttt{MF-GLRT} by $\mathbf{4.57\times}$ at \texttt{LISA} ($c_{90\%} = 0.0111$ vs.\ $0.0510$;
+    $\mathrm{AUROC} = 0.960$ vs.\ $0.572$ at $c = 0.0135$) and reaches $\mathrm{AUROC} = 0.995\text{--}1.000$
+    at \texttt{O5}/\texttt{ET-D} where rigid $1$-mode matched filtering fails to reach $90\%$.
+  \item \emph{Sharp $\ell = 3$ bandwidth phase transition.} At identical coupling $\epsilon = 0.030$ (where
+    Bel--Robinson and generic $W^4$ have matched $\ell = 2$ polar--axial frequency splitting magnitude
+    $|\delta\omega_2^{\mathrm{pol}} - \delta\omega_2^{\mathrm{ax}}| = 0.205\,\epsilon$), separating the
+    two theories via the unsigned polar--axial centroid shift $|\Delta a_0^{\mathrm{pol\text{-}ax}} - \mu_{\mathrm{GR}}|$
+    (evaluated in $[0.20, f_{\mathrm{hi}}]$ below $1.40\,f_{220}$ and in the $\ell = 3$ eikonal band
+    $[1.38\,f_{220}, \min(1.88\,f_{220}, f_{\mathrm{hi}})]$ above) is strictly blind below $\ell = 3$
+    ($\mathrm{AUROC} = 0.460\text{--}0.473$ at $f_{\mathrm{hi}} = 1.20\,f_{220}$ even at
+    $\mathrm{SNR} = 500$), then jumps sharply to $\mathrm{AUROC} = 0.98\text{--}1.00$ at \texttt{LISA}
+    (and $0.829$ peak at \texttt{ET-D}) once bandwidth crosses $f_{\mathrm{hi}} \ge 1.50\text{--}1.85\,f_{220}$
+    to resolve the $(3,3,0)$ mode (Fig.~\ref{fig:gw-krylov}(a)).
+\end{enumerate}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig2_gw_ringdown_krylov.pdf}
+  \caption{\textbf{Observational ringdown forecasts (non-spinning-slope Kerr proxy), detector-network polarization rank, and public GWOSC events.}
+  \textbf{(a)}~Bandwidth $\times$ SNR phase diagram at Kerr spin $a_f = 0.68$ under the leading-order non-spinning-slope Kerr proxy: separating Bel--Robinson ($\alpha_1 = \alpha_2$) from generic $W^4$ ($\alpha_2 = 0$) at matched $\ell = 2$ splitting ($\epsilon = 0.030$) is blind below $\ell = 3$ ($\mathrm{AUROC} \approx 0.47$) and jumps sharply across $f_{\mathrm{hi}} \ge 1.50\,f_{220}$ to $\mathrm{AUROC} = 0.98\text{--}1.00$ at $\mathrm{SNR}=500$ ($0.83$ at $\mathrm{SNR}=150$).
+  \textbf{(b)}~LISA ($\mathrm{SNR}=500$) minimum detectable coupling $c_{90\%}$ comparing continuous $2$-pole \texttt{MF-GLRT} against template-free \texttt{Helicity-Krylov}: parametric MLE wins by $1.3\times\text{--}2.0\times$ on known single-mode $\ell = 2$ signals, whereas \texttt{Helicity-Krylov} wins by $4.57\times$ on unmodeled high-frequency dispersion.
+  \textbf{(c)}~Whole-sky polarization condition number $\kappa_{\mathrm{pol}} = \sigma_1/\sigma_2$ CDFs ($2{,}000$ isotropic sky draws, LALSuite ECEF geometry) with the four audited GWOSC events marked directly: two-detector \texttt{GW150914} ($\kappa_{\mathrm{pol}} = 7.07$) and O4b \texttt{GW250114} ($\kappa_{\mathrm{pol}} = 10.85$, $99.16\%$ rank-$1$ energy) sit deep inside the nearly rank-$1$ wall, whereas adding Virgo (\texttt{GW170814}, \texttt{GW190521}) and triangular \texttt{ET}/\texttt{LISA} ($\tilde{\kappa}_{\mathrm{pol}} = 1.25$) unlock rank-$2$ helicity spectroscopy.}
+  \label{fig:gw-krylov}
+\end{figure*}
+
+\subsection{Whole-Sky Polarization Rank and Public GWOSC Events Including \texttt{GW250114}}
+
+Reconstructing $(h_+, h_\times)$ from a detector network requires inverting the $N_{\mathrm{det}}\times 2$
+antenna-pattern matrix $A$ with singular values $\sigma_1 \ge \sigma_2$. Sampling $2{,}000$ isotropic sky
+positions using exact LALSuite ECEF detector coordinates reveals a sharp geometric hierarchy
+(Fig.~\ref{fig:gw-krylov}(c)):
+\begin{itemize}
+  \item \textbf{Two-detector \texttt{H1+L1}:} median $\kappa_{\mathrm{pol}} = \sigma_1/\sigma_2 = 6.53$
+    (IQR $[3.32, 11.14]$, $61.1\%$ of the sky has $\kappa_{\mathrm{pol}} > 5$, median effective rank
+    $1.115$). Because LIGO Hanford and Livingston are nearly coplanar and $90^\circ$-rotated, two-detector
+    observations sit close to the rank-$1$ chirality-blindness wall.
+  \item \textbf{Three-detector \texttt{H1+L1+V1}:} Virgo cuts median $\kappa_{\mathrm{pol}}$ by
+    $2.12\times$ to $3.07$ ($4.51\times$ less noise-variance amplification on the second polarization,
+    effective rank $1.371$) and opens a third-channel null stream.
+  \item \textbf{Triangular \texttt{ET} / \texttt{LISA} (\texttt{A+E}):} median $\tilde{\kappa}_{\mathrm{pol}} = 1.25$,
+    effective rank $1.951$ (near-orthogonal rank-$2$ helicity coverage across the sky).
+\end{itemize}
+
+We applied our off-source whitened rank-$2$ helicity-Krylov pipeline directly to public $4096\,\mathrm{Hz}$
+$32\,\mathrm{s}$ GWOSC HDF5 strain~\cite{Abbott2023GWOSC,GWOSCO4b2025} for four binary black hole
+mergers: \texttt{GW150914} (\texttt{H1+L1})~\cite{Abbott2016GW150914},
+\texttt{GW170814} (\texttt{H1+L1+V1})~\cite{Abbott2017GW170814},
+\texttt{GW190521} (\texttt{H1+L1+V1})~\cite{Abbott2020GW190521}, and the record-clarity O4b event
+\texttt{GW250114\_082203} (\texttt{H1+L1}, IMR network $\mathrm{SNR} = 78.6$, $M_f^{\mathrm{det}} = 68.1\,M_\odot$,
+$\chi_f = 0.68$)~\cite{LVK2025GW250114,LVK2026GW250114Spec}. Each detector stream is whitened by a
+$4\,\mathrm{s}$ Hann-windowed Welch PSD estimated strictly outside
+$[t_{\mathrm{merger}} - 2\,\mathrm{s}, t_{\mathrm{merger}} + 2\,\mathrm{s}]$, zero-phase fourth-order
+Butterworth bandpassed, time-aligned by geometric arrival delays, and evaluated in a causal post-peak
+ringdown window $[t_0 - t_{\mathrm{peak}}, t_1 - t_{\mathrm{peak}}]$ against $N_{\mathrm{bg}} = 200$
+disjoint off-source time-slide background windows per event (fixed by the $32\,\mathrm{s}$ public GWOSC
+frame length, setting the discrete permutation resolution floor at $1/201 = 0.0050$, which motivates our
+accompanying Gaussian $z$-score check; Table~\ref{tab:gwosc}).
+
+\begin{table*}[t]
+\centering
+\caption{Helicity-Krylov null audit on four public $4096\,\mathrm{Hz}$ GWOSC events~\cite{Abbott2023GWOSC,GWOSCO4b2025}
+using $N_{\mathrm{bg}} = 200$ disjoint off-source time-slide windows per event. Columns list merger GPS time
+$t_{\mathrm{merger}}$, post-peak ringdown window $[t_0, t_1]$ (ms) and Krylov band (Hz), empirical vs.\
+geometric \texttt{H1--L1} lag (ms, correlation $r$), geometric vs.\ noise-PSD-weighted antenna condition
+number $\kappa_{\mathrm{pol}}$ (G/P, where $\mathrm{G} = \sigma_1(A)/\sigma_2(A)$ and
+$\mathrm{P} = \sigma_1(A_w)/\sigma_2(A_w)$), observed ringdown peak $f_{\mathrm{obs}}$ vs.\ Kerr
+$f_{220}$, helicity observables $\Delta a_0^{\mathrm{hel}}$ and $\Delta C_K^{\mathrm{hel}}$ with empirical
+permutation $p$-values (resolution floor $1/201 = 0.0050$; background mean$\pm$std denoted bg), 3-detector
+null-stream signal-to-null RMS ratio $\|U_{:,0:2}^\top d_{\mathrm{rd}}\|_{\mathrm{RMS}}/\|u_3^\top d_{\mathrm{rd}}\|_{\mathrm{std}}$
+(\texttt{3-Det}), and two-detector rank-$1$ energy fraction $\sigma_1^2/(\sigma_1^2+\sigma_2^2)$ (R1 \%).
+$^\dagger$\texttt{GW190521} $\Delta a_0^{\mathrm{hel}}$ hits the $1/201$ permutation floor ($z = -2.84$,
+$p_{\mathrm{Gauss}} = 0.0045$), yielding Bonferroni $p_{\mathrm{corr}} = 0.040\text{--}0.060$ across
+$8\text{--}12$ trials (consistent with GR; see text).}
+\label{tab:gwosc}
+{\fontsize{6.6}{8.0}\selectfont
+\renewcommand{\arraystretch}{1.20}
+\setlength{\tabcolsep}{1.2pt}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+Event & $t_{\mathrm{merger}}$ & Win.\ (ms) & \texttt{H1--L1} Lag & $\kappa_{\mathrm{pol}}$ & $f_{\mathrm{obs}}/f_{220}$ & $\Delta a_0^{\mathrm{hel}}$ & $\Delta C_K^{\mathrm{hel}}$ & \texttt{3-Det} & Verdict \\
+(Net.) & (GPS) & Band (Hz) & (ms, $r$) & (G/P) & (Hz) & (Hz, $p$) & (bg, $p$) & & (R1 \%) \\
+\midrule
+\texttt{GW150914} (\texttt{HL}) & $1126259462.423$ & $3$--$30$; $120$--$460$ & $+7.32/+6.98$ ($-0.65$) & $7.07/7.06$ & $253.7/246.1$ & $-62.0$ ($0.090$) & $0.90$ ($0.90{\pm}0.63$, $0.38$) & --- & GR ($98.0\%$) \\
+\texttt{GW170814} (\texttt{HLV}) & $1186741861.525$ & $3$--$30$; $140$--$480$ & $+8.06/+8.36$ ($-0.45$) & $3.51/4.79$ & $204.8/293.7$ & $+18.3$ ($0.662$) & $0.74$ ($0.74{\pm}0.45$, $0.41$) & $2.74$ & GR null \\
+\texttt{GW190521} (\texttt{HLV}) & $1242442967.440$ & $5$--$65$; $35$--$180$ & $+1.22/+2.18$ ($-0.54$) & $2.50/5.63$ & $56.2/76.1$ & $-46.2$ ($0.005^\dagger$) & $2.16$ ($1.13{\pm}0.74$, $0.12$) & $1.79$ & GR$^\dagger$ \\
+\textbf{\texttt{GW250114} (\texttt{HL})} & $\mathbf{1420878141.223}$ & $\mathbf{3\text{--}30}$; $\mathbf{120\text{--}460}$ & $\mathbf{+2.20/+2.48}$ ($\mathbf{-0.94}$) & $\mathbf{10.85/10.81}$ & $\mathbf{258.3/248.6}$ & $\mathbf{-12.2}$ ($\mathbf{0.826}$) & $\mathbf{0.50}$ ($\mathbf{1.01{\pm}0.68}$, $\mathbf{0.73}$) & --- & \textbf{GR ($\mathbf{99.2\%}$)} \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+The \texttt{GW250114} public O4b strain (using the GraceDB \texttt{Bilby} MAP sky position
+$\mathrm{RA} = 169.68^\circ$, $\mathrm{Dec} = +42.66^\circ$) provides a sharp experimental benchmark:
+blind cross-correlation recovers an \texttt{H1--L1} arrival lag of $+2.20\,\mathrm{ms}$ versus the
+geometric delay $+2.48\,\mathrm{ms}$ ($r = -0.940$), and the post-merger ringdown reaches a peak
+amplitude of $4.74\sigma$ above the off-source in-band RMS noise at $258.3\,\mathrm{Hz}$, consistent
+with the Leaver Kerr $(2,2,0)$ frequency $248.6\,\mathrm{Hz}$. (By contrast, the lower-SNR events
+\texttt{GW170814} and \texttt{GW190521} peak below $f_{220}$ because their post-peak windows still
+include late-merger/early-ringdown transition power weighted by the O2/O3 low-frequency detector
+sensitivity buckets.) Because Virgo was not observing during \texttt{GW250114}, its polarization
+condition number is $\kappa_{\mathrm{pol}} = 10.85$ at MAP (posterior skymap median $13.71$, IQR
+$[9.37, 23.17]$), concentrating $99.16\%$ of network energy into one rank-$1$ linear mode ($117.7\times$
+noise-variance amplification on the orthogonal polarization). Consequently, rank-$2$ helicity-Krylov
+spectroscopy on \texttt{GW250114} is polarization-rank limited and yields no independent polarization
+bound on $c_4/M_f^6$ beyond single-mode $(2,2,0)$ frequency consistency
+($|\delta f_{220}/f_{220}| \lesssim \text{few}\% \implies \epsilon = c_4/(GM_f)^6 \lesssim O(0.1)$,
+matching~\cite{LVK2026GW250114Spec}). All four events are consistent with GR: on \texttt{GW250114},
+$\Delta a_0^{\mathrm{hel}} = -12.2\,\mathrm{Hz}$ ($p = 0.826$), $\Delta C_K^{\mathrm{hel}} = 0.498$
+($p = 0.731$), and $\Delta C_K^{\mathrm{pol\text{-}ax}} = 0.628$ ($p = 0.682$); on \texttt{GW190521},
+$\Delta C_K^{\mathrm{hel}}$ ($p = 0.119$) and $\Delta C_K^{\mathrm{pol\text{-}ax}}$ ($p = 0.811$) are
+null, while $\Delta a_0^{\mathrm{hel}} = -46.2\,\mathrm{Hz}$ has Gaussian sample score $z = -2.84$
+($p_{\mathrm{Gauss}} = 0.0045$) and hits the discrete $N_{\mathrm{bg}} = 200$ permutation floor
+$p_{\mathrm{emp}} = 1/201 = 0.0050$, giving Bonferroni $p_{\mathrm{corr}} = 0.040$ across the $4\times 2 = 8$
+table helicity trials and $p_{\mathrm{corr}} = 0.060$ across all $4\times 3 = 12$ reported statistics
+(consistent with \texttt{GW190521}'s short low-frequency merger near O3 Virgo's $50\,\mathrm{Hz}$ mains
+line and GR inclination ellipticity rather than parity violation).
+
+\subsection{Contrast with Area-Metric \texorpdfstring{Pleba\'nski}{Plebanski} Gravity and \texorpdfstring{$R^4$}{R4} Positivity Bounds}
+
+Table~\ref{tab:lit-compare} contrasts the physical signatures of Bel--Robinson Hodge--Pleba\'nski
+gravity directly against Dittrich's parity-violating area-metric Pleba\'nski
+formulation~\cite{Dittrich2026GW,Dittrich2026Plebanski}, general $R^4$ positivity
+islands~\cite{Chiang2022,CaronHuot2023}, and dynamical Chern--Simons gravity~\cite{AlexanderYunes2009}.
+While both our framework and Dittrich's originate from Pleba\'nski's $2$-form geometry~\cite{Plebanski1977},
+they occupy sharply separated observational regimes: area-metric Pleba\'nski activates non-topological
+parity-violating birefringence axes controlled by the Barbero--Immirzi parameter already at propagating
+wave level, whereas Bel--Robinson Hodge--Pleba\'nski sits strictly inside the graviton $R^4$ positivity
+island~\cite{Chiang2022,CaronHuot2023} (vanishing helicity-flip ray $\alpha_1 = \alpha_2 > 0$), preserves
+exact eikonal non-birefringence, suppresses $\ell \ge 3$ QNM splitting, and manifests its distinctive
+signature in the $\ell = 2 \to 3$ static tidal Love sign flip and Kerr spin-down shift.
+
+\begin{table*}[t]
+\centering
+\caption{Comparative observational and theoretical signatures across four higher-curvature and
+Pleba\'nski-related gravity frameworks.}
+\label{tab:lit-compare}
+\scriptsize
+\renewcommand{\arraystretch}{1.24}
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Framework & Coupling / Sym. & Eikonal Biref. & $W^3$ & Static Love ($E/B$) & Primary GW Discriminant \\
+\midrule
+\textbf{Bel--Robinson Hodge--Pleba\'nski} & $\alpha_1{=}\alpha_2{>}0$, $P$-even & \textbf{Zero} ($\mathrm{SO}(2)$) & Zero & $+21{\to}{-}\frac{231}{53}{\to}{-}\frac{231}{109}$ & $\ell{\ge}3$ QNM supp.\ ($f_{\mathrm{hi}}{\ge}1.5 f_{220}$) \\
+Area-Metric Pleba\'nski~\cite{Dittrich2026GW,Dittrich2026Plebanski} & Immirzi, $P$-odd & Nonzero axes & Dep. & Area-metric mod. & GW birefringence \& EM axes \\
+Generic $R^4$ Positivity~\cite{Chiang2022,CaronHuot2023} & $(\alpha_1,\alpha_2)$ island (gen.\ $\alpha_1{\neq}\alpha_2$) & $\propto\alpha_1{-}\alpha_2$ & Bounded & Ray ($\frac{103}{18}$ dual) & $\ell{\ge}3$ pol.--ax.\ growth $O(\ell^3)$ \\
+Dynamical Chern--Simons~\cite{AlexanderYunes2009} & $\vartheta W\widetilde{W}$, $P$-odd & Circular $R/L$ & N/A & Parity-mixing & Rank-$2$ $\Delta a_0^{\mathrm{hel}}$ ($\mathrm{SNR}{\gtrsim}150$) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+% ============================================================================
+\section{Zero-Pole Fractional Filters, Complete \texorpdfstring{$(\alpha, \lambda_c(\alpha))$}{(alpha, lambda\_c)} Phase Diagram, and Odd-Zeta Telescoping}\label{sec:fractional}
+% ============================================================================
+
+For any admissible even filter $f(u)$ of the dimensionless argument $u = \tau\Delta$, the linearized
+inverse graviton propagator of $\Phid(\tau)$ is governed by~\cite{Helminen2026Hodge}
+\begin{equation}\label{eq:Pf-def}
+  \begin{aligned}
+    \mathcal{P}_f(\xi) &= \frac{1}{F_1}\!\int_0^1\! g_f\bigl(a(1-a)\xi\bigr)\,da \\
+      &= 1 + \frac{\xi}{2F_1}\!\int_0^1\!(1-2t^2)\,f\!\Bigl(\frac{\xi}{4}(1-t^2)\Bigr)dt, \\
+    g_f(z) &:= \int_z^\infty\! f(v)\,dv + 2z f(z),
+  \end{aligned}
+\end{equation}
+which obeys the exact odd-reflection identity $\mathcal{P}_f(-\xi) = 2 - \mathcal{P}_f(\xi)$ for all even
+filters. Unlike infinite-derivative nonlocal gravity built from entire form
+factors~\cite{Krasnikov1987,Kuzmin1989,Tomboulis1997,Biswas2012,Modesto2012}, any spectral-action filter
+with finite second moment $F_2 := \int_0^\infty u f(u)\,du < \infty$ satisfies
+$\xi\mathcal{P}_f(\xi) \sim 6F_2/F_1 + 10F_3/(F_1\xi) + \dots$, enforcing the Kurkov--Lizzi--Vassilevich
+(KLV) ultralocal UV propagator plateau $D_f(\xi) := (\xi\mathcal{P}_f(\xi))^{-1} \to c_{\mathrm{UV}} = F_1/(6F_2) > 0$~\cite{KurkovLizziVassilevich2014}.
+Moreover, Gaussian filters $f(u) = e^{-u^2}$ ($e^{-\tau^2\Delta^2}$) possess infinitely many complex
+Lee--Wick zeros on the physical sheet, and integer-power rational filters $f_{p,0}(u) = (1+u^2)^{-p}$
+($p \ge 1$) carry $N_{\mathrm{RHP}} = 2\lfloor(p-1)/2\rfloor$ and $N_{\mathrm{LHP}} = 2\lfloor(p+1)/2\rfloor$
+complex zeros in $\C \setminus \pm i[4,\infty)$.
+
+We therefore study the fractional-power family
+\begin{equation}\label{eq:f-alpha-def}
+  f_\alpha(u) := (1 + u^2)^{-\alpha}, \qquad \alpha \in \Bigl(\tfrac{1}{2}, 1\Bigr),
+\end{equation}
+where $F_1(\alpha) = \frac{\sqrt{\pi}\Gamma(\alpha - 1/2)}{2\Gamma(\alpha)} < \infty$ (finite $G_N$),
+$M_3 = 0$, $M_4 = -2\alpha < 0$ (positive Bel--Robinson $c_4 > 0$), while $F_2 = +\infty$ is shielded in
+pure $\Phid$ by $a_0 \equiv 0$, unlocking power-law UV propagator decay
+$D_{f_\alpha}(\xi) \sim C_\alpha^{-1}\xi^{-(2-2\alpha)} \to 0$.
+
+\begin{theorem}[Exact Pole-Exit Transition, Global Timelike Bound, and Zero-Pole Physical Sheet]\label{thm:frac-exit}
+For any strictly positive filter $f(u) > 0$ with $F_1 < \infty$, splitting $\int_0^1 = \int_0^{1/\sqrt{2}} + \int_{1/\sqrt{2}}^1$
+in~\eqref{eq:Pf-def} and setting $S := \xi/4 > 0$, $x := s/S \in [0,\frac{1}{2}]$ yields the exact
+strictly positive decomposition
+\begin{equation}\label{eq:pos-decomp}
+  \begin{aligned}
+    F_1\,\mathcal{P}_f(\xi) &= \int_0^{S/2}\!\frac{x(3-4x)\,f(s)\,ds}{\sqrt{1-x}\,(\sqrt{1-x}+1-2x)}
+      + \int_{S/2}^\infty\! f(s)\,ds \\
+      &\quad + 2S\int_0^{1/\sqrt{2}}\!(1-2t^2)\,f\bigl(S(1-t^2)\bigr)\,dt > 0.
+  \end{aligned}
+\end{equation}
+Consequently, for $f_\alpha(u) = (1+u^2)^{-\alpha}$ on $\C \setminus \pm i[4, \infty)$:
+\begin{enumerate}
+  \item \emph{(Exact critical pole-exit threshold and global timelike range.)} Solving
+    $\mathcal{P}_{f_\alpha}(+0^+ + i y) = 2$ (equivalently $\mathcal{P}_{f_\alpha}(-0^+ + i y) = 0$) to
+    $50$ digits locates an exact phase transition at
+    \begin{equation}\label{eq:alpha-c}
+      \begin{aligned}
+        \alpha_c &= 0.7013822963068915\dots, \\
+        y_c &= 4.487184928849407\dots
+      \end{aligned}
+    \end{equation}
+    For $\alpha \in (\alpha_c, 1)$, $\mathcal{P}_{f_\alpha}$ has $(N_{\mathrm{RHP}}, N_{\mathrm{LHP}}) = (0, 2)$.
+    At $\alpha = \alpha_c$, the conjugate LHP pair hits $\pm i y_c$ and exits onto higher Riemann sheets
+    (spiraling clockwise across Sheets $2 \to 3$ into $+4i$ under exact monodromy multiplier
+    $q_{\mathrm{mon}} = -e^{2\pi i\alpha}$; Fig.~\ref{fig:frac-uv}(a)), leaving
+    \begin{equation}\label{eq:zero-poles}
+      N_{\mathrm{RHP}} = 0, \qquad N_{\mathrm{LHP}} = 0 \qquad \forall\,\alpha \in \bigl(\tfrac{1}{2}, \alpha_c\bigr).
+    \end{equation}
+    For every strictly positive non-increasing filter $f$ with $F_1 < \infty$, monotonicity gives
+    $z f(z) \le \int_0^z f(v)\,dv$, whence
+    $g_f(z) = \int_z^\infty f(v)\,dv + 2zf(z) \le 2F_1 - \int_z^\infty f(v)\,dv < 2F_1$ for all $z > 0$;
+    averaging over $a \in [0, 1]$ yields $\mathcal{P}_f(s) < 2$ strictly for every $s > 0$. Combining this
+    upper bound with the strictly positive decomposition~\eqref{eq:pos-decomp} ($\mathcal{P}_f(s) > 0$),
+    odd reflection $\mathcal{P}_{f_\alpha}(-s) = 2 - \mathcal{P}_{f_\alpha}(s)$, and the UV decay
+    $\mathcal{P}_{f_\alpha}(s) \sim C_\alpha s^{1-2\alpha} \to 0^+$
+    ($C_\alpha = \frac{4\alpha - 1}{(2\alpha - 1)F_1(\alpha)}B(2-2\alpha, 2-2\alpha)$) proves that the
+    timelike propagator is globally ghost-free with exact range
+    $\mathcal{P}_{f_\alpha}(-s) \in [\mathcal{P}_{\min}(\alpha), 2) \subset (0, 2)$ for all $s \ge 0$ and
+    $\lim_{s\to\infty}\mathcal{P}_{f_\alpha}(-s) = 2$ (at $\alpha = 0.60$, $C_{0.60} = 1.8756$,
+    $\mathcal{P}_{0.60}(-s) \in [0.9302, 2)$, reaching $1.8817$ at $s = 10^6$).
+  \item \emph{(Zero-pole dispersion, damped causality, and scalarized one-loop bubble.)} At $\alpha = 0.60$,
+    $G(\xi) = (\xi\mathcal{P}_{0.60}(\xi))^{-1}$ is reconstructed to $1.18\times 10^{-16}$ purely from
+    the massless pole $1/\xi$ and the imaginary cuts $\pm i[4, \infty)$ (zero complex poles and zero
+    subtraction constant), with damped real-time cut kernel
+    $K_{\mathrm{cut}}(t) \sim |t|^{-(\alpha+1/2)}e^{-\sqrt{2/\tau}|t|}$. In the scalarized one-loop
+    two-propagator bubble $\Pi(s)$ built from $G(\xi)$, removing the physical-sheet pole eliminates the
+    $O(\epsilon^0)$ discrete Lee--Wick Cutkosky pinch present above $\alpha_c$ (e.g.\ at
+    $s_{\mathrm{pinch}} = 10.57/\tau$ for $\alpha = 0.90$), leaving the positive massless $0+0$ cut
+    ($+\frac{1}{16\pi}$), zero $0+\text{cut}$ imaginary part, and
+    $\lim_{\epsilon\to 0^+}\operatorname{Im}\Pi_{\mathrm{cut\text{-}cut}}(s + i\epsilon) = 0$ (while dense
+    accumulation of diagonal pinch points at $y_1 = y_2$ leaves $\Pi_{\mathrm{cut\text{-}cut}}$ non-analytic
+    across $s \ge 8/\tau$, with its $O(\epsilon)$ strip jump cancelled identically by Anselmi--Piva
+    averaging~\cite{AnselmiPiva2017}).
+\end{enumerate}
+\end{theorem}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig3_fractional_zero_pole_map.pdf}
+  \caption{\textbf{Zero-pole fractional spectral filters, complete $(\alpha, \lambda_c(\alpha))$ phase diagram, $S^4(H)$ ceilings, and the $L$-loop UV wall.}
+  \textbf{(a)}~Exact multi-sheet monodromy trajectory of the Lee--Wick pole of $f_\alpha(u) = (1+u^2)^{-\alpha}$: as $\alpha$ decreases through $\alpha_c = 0.7014$, the sole Sheet-$1$ LHP zero hits $+i y_c = 4.487i$ and exits clockwise across Sheets $2 \to 3$ toward $+4i$.
+  \textbf{(b)}~Exact $50$-digit two-parameter zero-pole phase diagram $\lambda_c(\alpha)$ for $f_{\alpha,\lambda}$: the zero-pole phase $\mathcal{Z}_0$ ($N_R = N_L = 0$, shaded) is bounded globally by the universal $\alpha \to \frac{1}{2}^+$ elliptic ceiling $\lambda_c(\frac{1}{2}^+) = 0.02491$ ($M_{\mathrm{cut},2}/M_{\mathrm{cut},1} > 6.336$) and collapses as $(\alpha_c - \alpha)^{\gamma_c}$ ($\gamma_c = 4.97$) toward $\alpha_c$, sitting well below the $\lambda \ge 0.10$ naturalness wall ($0/27{,}507$ multi-term filters).
+  \textbf{(c)}~Exact curved-space $S^4(H)$ effective cosmological constant $\Lambda_{\mathrm{eff}}(x)\tau$ ($x = H^2\tau$) comparing unsubtracted $f_{0.60}$ (unbounded), $f_{1.00}$ (exact telescoping saturation $\frac{56}{9\pi}$), $f_{0.60, 10^{-3}}$ ($\Lambda_{\max}\tau = 5.95$), and the universal $\alpha = \frac{1}{2}^+$ corner filter ($\Lambda_{\max}\tau = 2.86$).
+  \textbf{(d)}~Exact $L$-loop superficial divergence $\delta_L(\alpha) = 4 + 4\alpha(L-1)$ versus Einstein GR ($2 + 2L$), KLV ultralocal ($4L$), and Stelle $R^2$ ($4$).}
+  \label{fig:frac-uv}
+\end{figure*}
+
+Because $f_\alpha$ has $F_2 = +\infty$, coupling to $a_0 \neq 0$ matter introduces a UV divergence, and
+on curved $S^4(H)$ ($x := H^2\tau$) it loses the de~Sitter curvature ceiling. Both issues are cured
+simultaneously inside a rich two-parameter zero-pole phase $\mathcal{Z}_0$ governed by exact curved-space
+odd-zeta telescoping and a sharp universal UV/IR hierarchy ceiling.
+
+\begin{theorem}[Odd-Zeta Creative Telescoping, Exact $(\alpha, \lambda_c(\alpha))$ Phase Diagram, and Regular BH Cores]\label{thm:s4-sub}
+On the round $4$-sphere $S^4(H)$ ($m := n + \frac{3}{2}$, $d_1^T = m^3 - \frac{9}{4}m$, $3d_0 = m^3 - \frac{1}{4}m$,
+$\lambda_1^T = m^2 - \frac{1}{4}$, $\lambda_0 = m^2 - \frac{9}{4}$) and product $S^2(a)\times S^2(b)$:
+\begin{enumerate}
+  \item \emph{(Paired convergence and all-$p$ odd-zeta creative telescoping.)} On $S^4(H)$, the volume
+    term cancels identically ($d_1^T - 3d_0 = -2m$), so the paired spectral supertrace $S_{\mathrm{spec}}(x)$
+    and dimensionless effective cosmological constant
+    $\Lambda_{\mathrm{eff}}^{S^4}(x)\tau = \frac{3}{2F_1}x^3 S_{\mathrm{spec}}'(x)$ converge absolutely for
+    every $\alpha > \frac{1}{2}$. For integer-power filters $f_{p,0}(u) = (1+u^2)^{-p}$ ($p \ge 1$),
+    defining the exact UV $x^{-2p}$ series coefficients
+    $C_{S^4}(p) := \sum_{n=1}^\infty [d_1^T(n)(\lambda_1^T(n))^{-2p} - 3d_0(n)\lambda_0(n)^{-2p}]$ and
+    $C_{S^2\times S^2}(p) := -4\sum_{\ell=1}^\infty (2\ell+1)[\ell(\ell+1)]^{-2p}$, odd-$m$ Laurent parity
+    ($R(-m) = -R(m)$ with $m = n+\frac{3}{2}$ on $S^4$ and $m = n+\frac{1}{2}$ on $S^2\times S^2$, where
+    bulk multiplicities cancel identically $d_1^T - 3d_0 \equiv 0$) annihilates \emph{all} even zeta values
+    $\zeta(2k) \propto \pi^{2k}$ identically for every $p \ge 1$.
+    Gosper--Zeilberger creative telescoping~\cite{Petkovsek1996} gives exact purely rational $p = 1$ sums
+    and pure odd-zeta closed forms for $p \ge 2$ (verified to $40$ digits through $p = 4$; on round Nariai
+    $S^2(a)\times S^2(a)$, where $\mathrm{Vol}(S^2(a)\times S^2(a)) = 16\pi^2 a^4 = 6\,\mathrm{Vol}(S^4(a))$
+    relative to the radius-$a$ $4$-sphere $\mathrm{Vol}(S^4(a)) = \frac{8\pi^2}{3}a^4$, and $x := \tau/a^2$,
+    stationarity obeys $\Lambda_{\mathrm{eff}}^{S^2\times S^2}(x)\tau = \frac{1}{4F_1}x^3 S_{\mathrm{spec}}'(x)$,
+    reducing to $\Lambda = a^{-2}$ in the IR and saturating at $\frac{4}{\pi}$ for $p = 1$):
+    \begin{equation}\label{eq:s4-tel}
+      \begin{aligned}
+        C_{S^4}(1) &= -\frac{28}{27} \;\Longrightarrow\; \lim_{x\to\infty}\Lambda_{\mathrm{eff}}^{S^4}(x)\tau = \frac{56}{9\pi}, \\
+        C_{S^4}(2) &= -\frac{13100}{2187} + \frac{400}{81}\zeta(3), \\
+        C_{S^2\times S^2}(1) &= -4 \;\Longrightarrow\; \lim_{x\to\infty}\Lambda_{\mathrm{eff}}^{S^2\times S^2}(x)\tau = \frac{4}{\pi}, \\
+        C_{S^2\times S^2}(2) &= -20 + 16\zeta(3).
+      \end{aligned}
+    \end{equation}
+  \item \emph{(Complete $50$-digit zero-pole phase boundary $\lambda_c(\alpha)$ and universal $\alpha \to \frac{1}{2}^+$ ceiling.)}
+    Consider the strictly positive two-term matter-safe ($F_2 < \infty$) family ($0 < \lambda < 1$,
+    $\alpha \in (\frac{1}{2}, 1)$)
+    \begin{equation}\label{eq:f-sub}
+      f_{\alpha,\lambda}(u) := (1 + u^2)^{-\alpha} - \lambda^\alpha(1 + \lambda u^2)^{-\alpha},
+    \end{equation}
+    which cancels the $u^{-2\alpha}$ tail to $O(u^{-2\alpha-2})$, giving finite
+    $F_2 = \frac{\lambda^{\alpha-1}-1}{2(1-\alpha)} < \infty$, positive $F_1 = F_1(\alpha)(1-\lambda^{\alpha-1/2})$,
+    positive Bel--Robinson coupling ($M_4 = -2\alpha(1-\lambda^{\alpha+1}) < 0$), and propagator
+    $\mathcal{P}_{\alpha,\lambda}(\xi) = [\mathcal{P}_\alpha(\xi) - \lambda^{\alpha-1/2}\mathcal{P}_\alpha(\sqrt{\lambda}\xi)]/(1-\lambda^{\alpha-1/2})$.
+    Across the entire zero-pole phase boundary $\lambda = \lambda_c(\alpha)$ (computed to $50$ digits on
+    $\alpha \in [\frac{1}{2}, \alpha_c]$, residuals $< 5\times 10^{-56}$; Fig.~\ref{fig:frac-uv}(b)),
+    $\sqrt{\lambda_c(\alpha)}\,y_c(\alpha) \le 0.8367 < 4$, so the secondary cut stays inactive at crossing
+    and $\mathcal{P}_{\alpha,\lambda}(+0^+ + i y_c) = 2$ yields two exact boundary laws:
+    \begin{itemize}
+      \item As $\alpha \to \alpha_c^-$, $\lambda_c(\alpha) \sim \bigl[R'(\alpha_c)(\alpha_c - \alpha)\bigr]^{\gamma_c}$
+        with $R'(\alpha_c) = 7.49623$ and exact critical exponent $\gamma_c := \frac{1}{\alpha_c - 1/2} = 4.96568$
+        (at $\alpha = 0.60$, $\lambda_c(0.60) = 0.0052578602\dots$, $y_c = 4.859595\dots$).
+      \item As $\alpha \to \frac{1}{2}^+$, $f_{\alpha,\lambda}$ extends smoothly to the endpoint
+        $f_{1/2,\lambda}(u) = (1+u^2)^{-1/2} - \lambda^{1/2}(1+\lambda u^2)^{-1/2}$ ($F_1 = -\frac{1}{2}\ln\lambda$,
+        $F_2 = \lambda^{-1/2} - 1$, $M_4 = -(1-\lambda^{3/2}) < 0$), attaining the \emph{universal ceiling}
+        \begin{equation}\label{eq:lam-half}
+          \lambda_c\!\left(\tfrac{1}{2}^+\right) = 0.0249102143\dots \quad \bigl(y_c = 5.301286\dots\bigr).
+        \end{equation}
+        Every matter-safe zero-pole filter in $\mathcal{Z}_0$ therefore requires a cutoff scale hierarchy
+        $M_{\mathrm{cut},2}/M_{\mathrm{cut},1} = \lambda^{-1/2} > 6.3360$. An independent $27{,}507$-filter
+        multi-term search across five $2$-, $3$-, and $4$-term families confirms this naturalness wall
+        ($0/27{,}507$ zero-pole filters at $\lambda \ge 0.10$), while a certified $3$-term zero-pole filter
+        ($f = (1+u^2)^{-0.505} + c_2(1+0.025u^2)^{-0.505} - c_3(1+0.001u^2)^{-0.505}$ with
+        $c_2 = 1.650520$ and exact tail-canceling $c_3 = (1 + c_2\cdot 40^{0.505})/1000^{0.505} \approx 0.355383$,
+        $N_{\mathrm{RHP}} = N_{\mathrm{LHP}} = 0$) lowers the KLV UV plateau to $c_{\mathrm{UV}} = 0.01156$
+        ($\Lambda_{\max}\tau = 14.49$).
+    \end{itemize}
+  \item \emph{(Linearized Barvinsky--Vilkovisky regular black-hole model across $\mathcal{Z}_0$.)}
+    Following the smeared-source regular black-hole framework~\cite{Nicolini2006,Frolov2015} and assuming
+    matter couples through the same spectral filter $f$, the static spherically symmetric
+    linearized-propagator effective-source metric $ds^2 = -F(r)dt^2 + F(r)^{-1}dr^2 + r^2 d\Omega_2^2$
+    (with Newtonian potential $V_{\mathrm{eff}}(r) := -G_N m(r)/r$) obeys
+    \begin{equation}\label{eq:bv-bh}
+      \begin{aligned}
+        F(r) &= 1 - \frac{2G_N m(r)}{r}, \qquad W_{\mathrm{BV}}(k) := \frac{f(\tau k^2)/f(0)}{\mathcal{P}_f(\tau k^2)}, \\
+        m(r) &= \frac{2M}{\pi}\!\int_0^\infty\!\frac{\sin(kr) - kr\cos(kr)}{k}\,W_{\mathrm{BV}}(k)\,dk, \\
+        \rho_{\mathrm{eff}}(r) &= \frac{M}{2\pi^2 r}\!\int_0^\infty\!k\sin(kr)\,W_{\mathrm{BV}}(k)\,dk.
+      \end{aligned}
+    \end{equation}
+    The extremal horizon $(r_{\mathrm{ext}}, M_{\min})$ satisfies $F(r_{\mathrm{ext}}) = F'(r_{\mathrm{ext}}) = 0$
+    (equivalently $m(r_{\mathrm{ext}}) = 4\pi r_{\mathrm{ext}}^3\rho_{\mathrm{eff}}(r_{\mathrm{ext}})$),
+    with de~Sitter core curvature $\Lambda_{\mathrm{core}}(M_{\min}) = 8\pi G_N\rho_{\mathrm{eff}}(0)$.
+    Evaluating this linearized-propagator effective-source model~\eqref{eq:bv-bh} (which neglects nonlinear
+    strong-field $W^4$ and nonlocal backreaction in the $\Lambda_{\mathrm{core}}\tau \sim O(5)$ core) via
+    the cancellation-free positive identity~\eqref{eq:pos-decomp} across the entire $\mathcal{Z}_0$ Pareto
+    frontier shows consistent sub-ceiling core curvature
+    $\Lambda_{\mathrm{core}}(M_{\min})\tau < \Lambda_{\max}(\alpha,\lambda)\tau$ everywhere in $\mathcal{Z}_0$
+    with remnant mass tightly locked to $M_{\min} \in [1.373, 1.428]\sqrt{\tau}/G_N$: at the benchmark
+    $f_{0.60, 10^{-3}}$, the $S^4$ ceiling maximizer is $x_* = H_*^2\tau = 7.469$ with
+    $\Lambda_{\max}\tau = 5.950$, $r_{\mathrm{ext}} = 2.365\sqrt{\tau}$,
+    $M_{\min} = 1.384\sqrt{\tau}/G_N$, $\Lambda_{\mathrm{core}}\tau = 5.766 < 5.950$, and $c_{\mathrm{UV}} = 0.02536$;
+    at the global corner $(\frac{1}{2}^+, \lambda_c(\frac{1}{2}^+))$, $F_{2,\min} = 5.336$,
+    $c_{\mathrm{UV},\max} = 0.05767$, $\Lambda_{\max}\tau = 2.864$, and $M_{\min} = 1.375\sqrt{\tau}/G_N$
+    (Table~\ref{tab:filters}, Fig.~\ref{fig:frac-uv}(c)).
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\caption{Comparison of spectral filters on $\Phid(\tau)$ illustrating the $a_0 \equiv 0$ / $F_2$
+selection principle and the $\mathcal{Z}_0$ Pareto frontier (all rows have $M_3 = 0$, $M_4 < 0$, and zero real ghosts).}
+\label{tab:filters}
+\scriptsize
+\renewcommand{\arraystretch}{1.24}
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Filter $f(u)$ & $F_2$ & $(N_R, N_L)$ & UV $D(\xi)$ & $S^4$ Cap & BH Core \\
+\midrule
+$e^{-u^2}$ & $\frac{1}{2}$ & $(\infty, \infty)$ & KLV $0.295$ & $1.541$ & Regular \\
+$(1+u^2)^{-2}$ & $\frac{1}{2}$ & $(0, 2)$ & KLV $0.262$ & Smooth & Regular \\
+$(1+u^2)^{-1}$ & $\infty$ & $(0, 2)$ & $(\ln\xi)^{-1}$ & $\frac{56}{9\pi}$ & $V_{\mathrm{eff}}(0)$ fin. \\
+\textbf{$f_{0.60}$} & $\infty$ & $\mathbf{(0, 0)}$ & $\mathbf{\xi^{-0.80}}$ & None & $\rho_{\mathrm{eff}}{\sim}r^{-1}$ \\
+\textbf{$f_{1/2,\lambda_c}$ (corner)} & $\mathbf{5.34}$ & $\mathbf{(0, 0)}$ & KLV $0.058$ & $\mathbf{2.864}$ & $\mathbf{M_{\min}{=}1.375}$ \\
+\textbf{$f_{0.60, 10^{-3}}$} & $\mathbf{18.56}$ & $\mathbf{(0, 0)}$ & KLV $0.025$ & $\mathbf{5.950}$ & $\mathbf{M_{\min}{=}1.384}$ \\
+\textbf{$3$-term ($0.505$)} & $\mathbf{291.3}$ & $\mathbf{(0, 0)}$ & KLV $\mathbf{0.0116}$ & $\mathbf{14.49}$ & Regular \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{UV Obstructions, Cosmological Nucleation Interface, and Formal Verification}\label{sec:uv-wall}
+% ============================================================================
+
+To keep the ultraviolet and cosmological status of Bel--Robinson spectral gravity fully transparent, we
+record two hard mathematical walls proved alongside Theorems~\ref{thm:frac-exit} and~\ref{thm:s4-sub}.
+
+\begin{proposition}[Exact $L$-Loop Power-Counting Wall and Bare Potential Singularity]\label{prop:uv-wall}
+For the fractional spectral action $\Phid(\tau)$ with $f_\alpha(u) = (1+u^2)^{-\alpha}$
+($\alpha \in (\frac{1}{2}, 1)$):
+\begin{enumerate}
+  \item \emph{(Exact $L$-loop power-counting wall.)} By $4\mathrm{D}$ Duhamel homogeneity of the $n$-th
+    metric variation $\delta^n\Phid$ ($d^4 q \sim \xi^2$, $n$ insertions $\sim \xi^n$, $n$-th divided
+    difference $f_\alpha^{[n]} \sim \xi^{-2\alpha - n}$, with the $a_0 \equiv 0$ supertrace cancellation
+    removing the UV-divergent $\int q^{3-4\alpha}\,dq$ volume piece so the $q$-integral converges
+    absolutely for all $\alpha > \frac{1}{2}$), every $n$-graviton vertex scales as
+    $V_n(p) \sim (p^2)^{2-2\alpha}$ while the graviton propagator scales as
+    $G(p) \sim (p^2)^{-(2-2\alpha)}$ (verified both by $35$-digit propagator asymptotics and direct
+    $4\mathrm{D}$ $3$-point triangle integration). Substituting into Euler's identity $I - V = L - 1$
+    fixes the $L$-loop superficial degree of divergence to
+    \begin{equation}\label{eq:loop-wall}
+      \delta_L(\alpha) = 4L - (4 - 4\alpha)(L - 1) = 4 + 4\alpha(L - 1).
+    \end{equation}
+    For every $\alpha \in (\frac{1}{2}, 1)$ and $L \ge 2$, $\delta_L(\alpha)$ grows \emph{strictly
+    faster} than Einstein GR ($\delta_L^{\mathrm{GR}} = 2 + 2L$, attained as $\alpha \to \frac{1}{2}^+$),
+    approaching the KLV ultralocal $4L$ wall as $\alpha \to 1^-$ (Fig.~\ref{fig:frac-uv}(d); perturbative
+    renormalizability requires $q \ge 2$ as in Stelle gravity~\cite{Stelle1977}, whereas decaying
+    spectral actions satisfy $q \in [0, 1)$).
+  \item \emph{(Bare static potential singularity vs.\ BV dressing.)} Because $G(p) \sim p^{-(4-4\alpha)}$
+    decays slower than $1/p^2$, a bare delta-function worldline source yields a static potential more
+    singular than Newtonian $1/r$, scaling as $V_{\mathrm{bare}}(r) \sim -c_V(\alpha)\,r^{-(4\alpha - 1)}$
+    ($r^{-1.40}$ at $\alpha = 0.60$). Regularity at $r = 0$ in~\eqref{eq:bv-bh} relies on spectrally
+    dressed matter coupling ($W_{\mathrm{BV}} = f_\alpha/\mathcal{P}_\alpha \sim k^{-2}$, with exact
+    $\alpha$-cancellation), whose central density still diverges as $1/r$ unless $F_2 < \infty$ (as in
+    $f_{\alpha,\lambda}$).
+  \item \emph{(Sharp $a_0 \equiv 0$ / $F_2$ selection dichotomy.)} Zero physical-sheet poles
+    $(N_{\mathrm{RHP}}, N_{\mathrm{LHP}}) = (0, 0)$ do \emph{not} require $a_0 \equiv 0$: the
+    $F_2$-finite family $\mathcal{Z}_0$ achieves zero poles with matter safety, a de~Sitter ceiling,
+    and regular BV black-hole cores at the price of KLV saturation $c_{\mathrm{UV}} > 0$. Simultaneous
+    zero physical-sheet poles \emph{and} power-law UV propagator decay ($D(\xi) \to 0$) uniquely select
+    volume-free $a_0 \equiv 0$ ($F_2 = \infty$) supertraces (Table~\ref{tab:filters}).
+\end{enumerate}
+\end{proposition}
+
+Proposition~\ref{prop:uv-wall} fixes the exact physical status of the framework: decaying spectral
+actions on $\Phid(\tau)$ are ghost-free classical and non-perturbative effective gravitational
+functionals, not perturbatively super-renormalizable quantum field theories.
+
+\subsection*{Cosmological Nucleation Interface: Anisotropic Geometries and Stokes Selection}
+
+Evaluating $\Phid(\tau)$ with our matter-safe zero-pole filter $f_{\alpha,\lambda}$ ($M_4 < 0$) on
+anisotropic cosmological geometries clarifies where Bel--Robinson $W^4$ acts and where it vanishes
+identically. First, testing the anisotropic $S^p \times S^q$ no-boundary runaways of Cotler~\emph{et
+al.}~\cite{Cotler2026}, on Euclidean $S^2(a) \times S^2(b)$ every mixed harmonic
+$(\ell_1 \ge 1, \ell_2 \ge 1)$ cancels identically in the Hodge supertrace ($d_1 - 4d_0 \equiv 0$),
+collapsing the full $2\mathrm{D}$ product spectrum to the exact factorized identity
+$S_{\mathrm{spec}}[S^2(a) \times S^2(b)] \equiv -2Z_{S^2}(a^2/\tau) - 2Z_{S^2}(b^2/\tau)$ (verified to
+$7.1 \times 10^{-15}$) with strictly positive full non-Ricci-flat $O(\tau^2)$ $a_4^{\mathrm{int}}$ barrier
+$+\frac{8|M_4|\tau^2}{315}(a^{-4} + b^{-4})$ (where non-Ricci-flat curvature terms cancel the mixed
+$a^{-6}b^2$ and $a^{-2}b^{-2}$ powers present in pure $\int (W^2)^2$). Thus positive perturbative $a_4$
+stabilizes fixed-volume squashing; however, in the non-perturbative spectral action, UV pinching saturates
+to a finite dimensionally-reduced floor, so weakly curved infrared stretching---especially on conformally
+flat $S^1(L) \times S^3(a)$, where $W_{\mu\nu\rho\sigma} \equiv 0$ and $I_E(40)/I_E(20) = 2.000$---still
+runs away linearly to $-\infty$ and continues to require an IR contour prescription~\cite{Cotler2026} or
+modular quotient~\cite{Godet2026}.
+
+Second, on strictly isotropic $S^3$-foliated FLRW Lorentzian minisuperspace ($ds^2 = -\frac{N^2}{q}dt^2 + q\,d\Omega_3^2$),
+the metric is conformally flat ($W_{\mu\nu\rho\sigma} \equiv 0$), so pure Bel--Robinson $W^4$ vanishes
+identically just as on $S^1 \times S^3$, and an $O(N^{-3})$ UV term arises solely from the non-Ricci-flat
+$a_2$ $R^2$ sector ($c_{R^2} = -10$, positive Lorentzian coupling). Pure $W^4$ enters strictly on
+\emph{anisotropic} $4$-geometries---such as dynamically squashed Bianchi~IX / Berger-$S^3$ minisuperspace
+($ds^2 = -\frac{N^2}{q}dt^2 + q[e^{2\beta(t)}(\sigma_1^2+\sigma_2^2) + e^{-4\beta(t)}\sigma_3^2]$ with
+nonzero shear $\dot{\beta} \neq 0$), where orthonormal Weyl components scale at most as $O(N^{-2})$ so
+$\sqrt{-g}[(W^2)^2 + (W\widetilde{W})^2]$ generates powers $O(N^{+1}, N^{-1}, N^{-3}, N^{-5}, N^{-7})$
+(the higher-shear $O(N^{-5}, N^{-7})$ terms dominating over $O(N^{-3})$ as $N \to 0$ unless shear is
+perturbative). Note also that on the singular $q(0) = 0$ classical GR trajectory
+$q(t) = N^2 t^2 + (3-N^2)t$, $R_L(t) = 12 + \frac{3(N^4-2N^2+9)}{2N^2 q(t)}$, so $\int_0^1 Nq R_L^2\,dt$
+diverges logarithmically at $t \to 0$ off the smooth GR saddles $N^4 - 2N^2 + 9 = 0$ and carries
+subleading $O(N^{-1}, N^{+1}, \dots)$ powers once regulated at an initial slice $q(0) = q_0 > 0$. Retaining
+the leading small-$N$ ($N \to 0$) effective positive UV-barrier truncation $+\epsilon_{\mathrm{UV}}/N^3$
+($\epsilon_{\mathrm{UV}} > 0$) on top of the standard Halliwell-gauge de~Sitter minisuperspace action of
+Feldbrugge, Lehners, and Turok~\cite{Feldbrugge2017} ($k = +1$, $H = 1$, $q(0) = 0$, $q(1) = 3$),
+\begin{equation}\label{eq:ms-action}
+  S_{\mathrm{eff}}(N) = \frac{1}{4}N^3 - \frac{3}{2}N - \frac{27}{4N} + \frac{\epsilon_{\mathrm{UV}}}{N^3},
+\end{equation}
+spontaneously creates a unique positive real Lorentzian UV bounce saddle $N_{\mathrm{uv},+} > 0$
+($\operatorname{Re}(iS_{\mathrm{eff}}) = 0$) and drives a Stokes crossing at
+$\epsilon_{\mathrm{Stokes}} = 2.18016119$ under Feldbrugge's Borel--Pad\'e South-East rule (which
+includes a subdominant saddle iff its singulant $\Delta := h_{\mathrm{uv}} - h_{+,+}$ lies in the
+South-East quadrant $\operatorname{Re}\Delta > 0, \operatorname{Im}\Delta < 0$~\cite{Feldbrugge2026}):
+below $\epsilon_{\mathrm{Stokes}}$, $\{N_{\mathrm{uv},+}, N_{+,+}\}$ matches exact contour integration to
+$1.1\times 10^{-26}$ at $\epsilon_{\mathrm{UV}} = 0.20$; above $\epsilon_{\mathrm{Stokes}}$, $N_{+,+}$
+crosses into the North-East quadrant and drops out ($n_{+,+}: 1 \to 0$), leaving $N_{\mathrm{uv},+}$ alone
+matching the path integral to $4.6\times 10^{-16}$ at $\epsilon_{\mathrm{UV}} = 4.00$.
+
+\subsection*{Reproducibility and Formal Verification}
+
+Every symbolic derivation, $4\mathrm{D}$ Kerr and static Love-number calculation (through $\ell = 10$
+Frobenius and Kerr $O(a/M)$ parity), $12$-digit Teukolsky--Leaver QNM check, whole-sky LALSuite
+polarization-rank distribution, $50$-digit $\lambda_c(\alpha)$ phase boundary, $p = 1,\dots,4$ odd-zeta
+telescoping, BV regular black-hole Pareto frontier, $3$-term $c_{\mathrm{UV}} = 0.01156$ filter winding,
+$S^2\times S^2$ factorization, Borel--Pad\'e Stokes crossing, and vector figure in this manuscript is
+reproduced by the standalone script \texttt{verify\_paper.py} ($188$ standalone offline checks in
+$\approx 59\,\mathrm{s}$ under \texttt{python3 -B -W error} with zero warnings; passing
+\texttt{--gwosc-dir} with public GWOSC $32\,\mathrm{s}$ $4096\,\mathrm{Hz}$ HDF5 files additionally runs
+$12$ live four-event strain checks, logging offline vs.\ live status explicitly).
+
+Independently, the standalone zero-Mathlib Lean~4.36.0 companion
+\texttt{BelRobinsonSpectralGravity.lean}---verified with warnings-as-errors
+(\texttt{lean -DwarningAsError=true}), independent kernel replay (\texttt{leanchecker --fresh}), and a
+semantic axiom audit (zero \texttt{sorry}, zero custom axioms, zero \texttt{native\_decide})---formally
+certifies $18$ supporting discrete algebraic theorems over $\Z$, $\mathbb{N}$, and $\Z[i]$:
+\begin{itemize}
+  \item \emph{Universal algebraic, hypergeometric-convolution, rational-exponent, and cubic-saddle proofs
+    ($13$ theorems):} AHS Betti--index identity (Thm.~2); algebraic BV lock $C_{\Ric}+2C_R = 0$ from the
+    pre-derived form-factor relations together with concrete SUSY integer combinations (Thm.~3);
+    Kerr complex-Weyl phase cancellation and degree-$12$ $\Z[i]$ identity (Thm.~4); CEMZ $\mathrm{SO}(2)$
+    non-birefringence identity (Thm.~7); exact all-$\ell \in \Z$ axial and polar Pochhammer convolution
+    proof of~\eqref{eq:love-all-ell} from the closed-form master sources, strict bound
+    $\beta_\ell^{(E)}/\beta_\ell^{(B)}|_{\mathrm{BR}} < -\frac{231}{109} < +1$, and strict monotonicity
+    $N'(t)D(t) - N(t)D'(t) < 0$ for every $\ell \ge 4$ (Thm.~9); $S^4$ Weyl-volume cancellation (Thm.~11); $S^4$ and $S^2\times S^2$ $p = 1$ Gosper--Zeilberger
+    telescoping and the all-$k$ even-power parity sign cancellation $(-1)^{2k}=1$ (Thm.~12); non-circular
+    inductive power-monotonicity positivity/moment proofs and integer contour-increment balance for
+    $f_{\alpha,\lambda}$ (Thm.~13); $L$-loop power-counting trichotomy via Euler's identity (Thm.~14);
+    bare vs.\ BV static potential scaling exponents (Thm.~15); concrete tail-exponent selection dichotomy,
+    all-rational branch-cut decay bound $\Gamma^2\tau \ge 2$, and Schwarz-reflection cancellation (Thm.~16);
+    complete $S^2\times S^2$ Hodge mode factorization and $S^1\times S^3$ conformal flatness (Thm.~17);
+    and exact minisuperspace saddle-cubic monotonicity, Vieta complex-pair discriminant negativity,
+    on-shell elimination, and final cleared-square Stokes-sign inequalities between $\epsilon_{\mathrm{UV}} = 2$
+    and $\frac{9}{2}$ (Thm.~18).
+  \item \emph{Rationalized-coefficient arithmetic checks ($5$ theorems):} cleared-integer Pleba\'nski
+    heat-kernel matching (Thm.~1), Kerr slow-spin sign reversals (Thm.~5), extremal $x = 1$ / Sen--NHEK
+    $\pi$ and $\pi^2$ coefficient matching (Thm.~6), $\ell = 2, 3$ Love ratios and octupole sign flip
+    (Thm.~8), and tail-boost effective-degree tie plus $\mathrm{W1} + \mathrm{BG}$ splits and Table~\ref{tab:love}
+    checks (Thm.~10).
+\end{itemize}
+Continuous integrals, $50$-digit transcendental roots, $4\mathrm{D}$ differential-geometric derivations,
+and GWOSC ringdown analyses are verified in \texttt{verify\_paper.py} rather than Lean~4.
+
+{\scriptsize
+\let\oldthebibliography\thebibliography
+\renewcommand{\thebibliography}[1]{%
+  \oldthebibliography{#1}%
+  \setlength{\itemsep}{0.25pt plus 0.15pt}%
+  \setlength{\parskip}{0pt}%
+}
+\bibliographystyle{unsrt}
+\bibliography{references}
+}
+
+\end{document}
